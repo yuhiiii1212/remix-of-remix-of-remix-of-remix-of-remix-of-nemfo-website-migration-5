@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, Clapperboard, Compass, Link2, MapPinned, MessageCircle, Plus, Route, Users } from "lucide-react";
 import landscapeUrl from "@/assets/tour-travel-landscape.webp";
 import friendsUrl from "@/assets/tour-friends.webp";
@@ -16,7 +16,7 @@ import { Burst, Reveal, Ring, SectionHead, StickerIcon, eoIconCss, hand } from "
 import { Layout } from "@/components/layout";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
-import { jeepGarut, jeepSellPrice, formatRupiah, jeepBookingEstimate, jeepBookingWaUrl } from "@/data/jeep-garut";
+import { jeepGarut, jeepSellPrice, formatRupiah, jeepBookingEstimate, jeepBookingWaUrl, jeepTripFromSlug } from "@/data/jeep-garut";
 import { NEMPO_CONSULT_URL } from "@/lib/contact";
 import { tourTravel, travelEditorial as content, tourTravelConsultUrl } from "@/data/tour-travel";
 
@@ -47,6 +47,15 @@ export default function TourTravelPage() {
   const consult = (title: string) => { setService(title); scrollTo("travel-konsultasi"); };
   const toggleAddon = (name: string) => setBAddons(prev => prev.includes(name) ? prev.filter(x => x !== name) : [...prev, name]);
   const bookTrip = (name: string) => { setBTrip(name); scrollTo("booking-jeep"); window.setTimeout(() => document.getElementById("jeep-name")?.focus({ preventScroll: true }), 500); };
+
+  // Datang dari kartu jeep di Beranda (`?rute=…`): pilih rutenya dan buka formulir booking.
+  useEffect(() => {
+    const picked = jeepTripFromSlug(new URLSearchParams(window.location.search).get("rute"));
+    if (!picked) return;
+    setBTrip(picked);
+    const timer = window.setTimeout(() => document.getElementById("booking-jeep")?.scrollIntoView({ behavior: "instant", block: "start" }), 350);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   return <Layout>
     <main className="travel-page travel-public bg-background text-foreground">

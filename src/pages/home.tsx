@@ -13,6 +13,7 @@ import { useCityFilter } from "@/contexts/city-filter-context";
 import { HOME_SERVICE_BANNERS } from "@/data/home-service-banners";
 import { applyBannerRows, type BannerRow } from "@/lib/home-banner-sync";
 import { MomenDigitalShowcase } from "@/components/momen-digital-showcase";
+import { JeepHomeShowcase } from "@/components/jeep-home-showcase";
 import { NEMPO_CONSULT_URL } from "@/lib/contact";
 import { NempoFactsSection } from "@/components/nempo-facts-section";
 import { NempoHomeCtaBanner } from "@/components/nempo-home-cta-banner";
@@ -945,6 +946,7 @@ export default function Home() {
         .home-section-events { order: 50; }
         .home-section-momen-digital { order: 45; }
         .home-section-service-promos { order: 20; }
+        .home-section-jeep { order: 21; }
         .home-section-facts { order: 11; }
         .home-section-upcoming { order: 12; }
         .home-section-partnership { order: 90; }
@@ -1101,6 +1103,11 @@ export default function Home() {
 
         <section className="home-section-service-promos mt-2 sm:mt-0">
           <NempoPartnershipCarousel />
+        </section>
+
+        {/* ── Wisata Jeep ── */}
+        <section className="home-section-jeep">
+          <JeepHomeShowcase />
         </section>
 
         {/* ── Kuliner Populer ── */}

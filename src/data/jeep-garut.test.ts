@@ -24,3 +24,15 @@ describe("jeepBookingEstimate", () => {
     expect(jeepBookingEstimate({ trip: "Curug Cihanyawar", people: 3, addons: ["Snack", "Fotografer"] })).toBe(1470000);
   });
 });
+
+import { jeepTripSlug, jeepTripFromSlug } from "./jeep-garut";
+describe("tautan rute dari Beranda", () => {
+  it("setiap rute bisa dibuka lagi dari potongan alamatnya", () => {
+    for (const t of jeepGarut.trips) expect(jeepTripFromSlug(jeepTripSlug(t.name))).toBe(t.name);
+    expect(jeepTripSlug("Curug Cihanyawar")).toBe("curug-cihanyawar");
+  });
+  it("alamat tak dikenal diabaikan", () => {
+    expect(jeepTripFromSlug("bromo")).toBeNull();
+    expect(jeepTripFromSlug(null)).toBeNull();
+  });
+});

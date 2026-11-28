@@ -61,3 +61,12 @@ export function jeepBookingWaUrl(b: JeepBooking, baseUrl: string) {
   ].filter(Boolean).join("\n"));
   return url.toString();
 }
+
+/** Nama rute → potongan alamat (dipakai tautan Beranda `/tour-travel?rute=…`). */
+export const jeepTripSlug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+/** Potongan alamat → nama rute; `null` kalau tidak dikenal. */
+export function jeepTripFromSlug(slug: string | null | undefined) {
+  if (!slug) return null;
+  return jeepGarut.trips.find(t => jeepTripSlug(t.name) === slug.toLowerCase())?.name ?? null;
+}
