@@ -4,7 +4,7 @@ import landscapeUrl from "@/assets/tour-travel-landscape.webp";
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel";
 import { openTravelPlan } from "@/lib/travel-plan.functions";
-import { packageContents, packageTotal, packagePayment, busTotal, lineTotal, planTotals, type TravelPlan } from "@/lib/travel-plan-cost";
+import { packageContents, packageTotal, packagePayment, busTotal, lineTotal, planTotals, packageSummaryLines, summaryRowCount, type TravelPlan } from "@/lib/travel-plan-cost";
 
 const rp = (n: number) => "Rp " + n.toLocaleString("id-ID");
 
@@ -225,6 +225,8 @@ function PackageCarousel({ plan }: { plan: TravelPlan }) {
 function PackageCard({ plan, pkg }: { plan: TravelPlan; pkg: TravelPlan["packages"][number] }) {
   const t = packageTotal(plan, pkg);
   const contents = packageContents(plan, pkg);
+  const summaryLines = packageSummaryLines(plan, pkg);
+  const summaryRows = summaryRowCount(plan);
   const allExtras = Array.from(new Set(plan.packages.flatMap(p => p.extras.map(e => e.item))));
   const rows: [string, number | null][] = [
     ["Akomodasi, kegiatan & gala dinner", t.base],
@@ -243,13 +245,8 @@ function PackageCard({ plan, pkg }: { plan: TravelPlan; pkg: TravelPlan["package
     <div className="flex-1 p-4 sm:p-5">
       <h4 className="text-xs font-bold uppercase tracking-wide text-primary">Ringkasan fasilitas</h4>
       <ul className="mt-3 space-y-2 text-sm leading-5">
-        {[
-          contents.bus ? `${contents.bus.buses} ${contents.bus.name.toLowerCase()} · ${contents.bus.capacity} kursi/bus` : "Tanpa bus · transport diatur klien",
-          "Hotel 2 malam + sarapan, rafting & offroad",
-          "Makan siang, gala dinner, MC & hiburan",
-          "Backdrop, photobooth & tour leader 3 hari",
-          ...pkg.extras.map(line => line.item),
-        ].map(item => <li key={item} className="flex min-w-0 gap-2"><CircleCheck className="mt-0.5 size-4 shrink-0 text-primary" /><span className="min-w-0">{item}</span></li>)}
+        {summaryLines.map(item => <li key={item} className="tp-sum-row flex min-w-0 gap-2"><CircleCheck className="mt-0.5 size-4 shrink-0 text-primary" /><span className="min-w-0">{item}</span></li>)}
+        {Array.from({ length: summaryRows - summaryLines.length }).map((_, i) => <li key={`spacer-${i}`} aria-hidden className="tp-sum-row" />)}
       </ul>
       <p className="mt-3 text-xs font-medium leading-5 text-primary">Bonus: website dokumentasi & live report hari yang sama.</p>
       <details className="mt-4 border-t border-border pt-3">

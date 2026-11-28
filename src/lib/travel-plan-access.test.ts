@@ -1,8 +1,30 @@
 import { describe, expect, it } from "vitest";
 import { findTravelPlan } from "./travel-plan-access.server";
-import { packageTotal } from "./travel-plan-cost";
+import { packageTotal, packageSummaryLines, summaryRowCount } from "./travel-plan-cost";
 
 const plan = findTravelPlan("171819");
+
+describe("client travel plan package card balance", () => {
+  it("every card fills the same number of summary rows", () => {
+    if (!plan) throw new Error("Expected client plan");
+    const rows = summaryRowCount(plan);
+    expect(rows).toBe(7);
+    for (const pkg of plan.packages) {
+      expect(packageSummaryLines(plan, pkg).length).toBeLessThanOrEqual(rows);
+    }
+  });
+  it("the shared lines sit at the same position in every card", () => {
+    if (!plan) throw new Error("Expected client plan");
+    const shared = [
+      "Hotel 2 malam + sarapan, rafting & offroad",
+      "Makan siang, gala dinner, MC & hiburan",
+      "Backdrop, photobooth & tour leader 3 hari",
+    ];
+    for (const pkg of plan.packages) {
+      expect(packageSummaryLines(plan, pkg).slice(1, 4)).toEqual(shared);
+    }
+  });
+});
 
 describe("optional client agendas", () => {
   for (const id of ["awarding", "talent-show", "workshop-budaya", "refleksi-tim"]) {

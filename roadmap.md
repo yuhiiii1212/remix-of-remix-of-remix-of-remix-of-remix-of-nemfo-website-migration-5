@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Kartu paket klien Tour and Travel: baris ringkasan sejajar antar kartu — semua kartu punya 7 baris, garis "Bonus" dan tombol rincian mulai di tinggi yang sama; 12 tes lulus, diperiksa di komputer 1280px dan HP 390px.
+
 - [x] Setelah remix: basis data baru kosong (skema ada, 0 baris, 0 akun). Jalankan `database/restore-after-remix.sql` + isi `page_content` tour-travel + catat 13 media dari pointer proyek ini; terverifikasi 11 banner, 7 mitra, 11 portofolio, 1 acara, 1 teks halaman, 1 daftar admin, 1 arsip media, dan Beranda/Portofolio terbuka di browser.
 
 - [x] Tambahkan tiga benefit kreatif NEMPO dan empat agenda pilihan di halaman klien; terpisah dari bonus gratis, harga paket tetap, 21 tes lulus, diperiksa dengan kode akses di HP 488px dan komputer 1280px.

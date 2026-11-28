@@ -64,3 +64,20 @@ export function packagePayment(plan: TravelPlan, pkg: TravelPackage) {
   const dp = roundDp(t.total * percent / 100);
   return { ...t, dpPercent: percent, dp, balance: t.total - dp, dpPerPax: Math.round(dp / plan.pax) };
 }
+
+/** Summary lines every package card shows before listing that package's own extras. */
+export function packageSummaryLines(plan: TravelPlan, pkg: TravelPackage): string[] {
+  const bus = plan.buses.find(b => b.id === pkg.busId);
+  return [
+    bus ? `${bus.buses} ${bus.name.toLowerCase()} · ${bus.capacity} kursi/bus` : "Tanpa bus · transport diatur klien",
+    "Hotel 2 malam + sarapan, rafting & offroad",
+    "Makan siang, gala dinner, MC & hiburan",
+    "Backdrop, photobooth & tour leader 3 hari",
+    ...pkg.extras.map(line => line.item),
+  ];
+}
+
+/** Rows each card fills so the same line sits at the same height in every card. */
+export function summaryRowCount(plan: TravelPlan): number {
+  return Math.max(...plan.packages.map(p => packageSummaryLines(plan, p).length));
+}

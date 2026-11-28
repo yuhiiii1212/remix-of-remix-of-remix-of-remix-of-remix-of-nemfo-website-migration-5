@@ -102,6 +102,8 @@
 .tp-table td { padding: 0.9rem 1rem; border-top: 1px solid var(--color-border); vertical-align: top; }
 .tp-table tbody tr:nth-child(even) { background: color-mix(in oklch, var(--color-primary) 4%, transparent); }
 .tp-dark .tp-title { background: none; color: inherit; }
+/* One summary row keeps one line of height so the same row sits level across package cards. */
+.tp-sum-row { min-height: 1.25rem; }
 
 /* Public travel experience: scoped so client pricing and layouts stay intact. */
 .travel-public {
