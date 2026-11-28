@@ -75,6 +75,45 @@ export default function TourTravelPage() {
         </div></Reveal>
       </section>
 
+      <section id="travel-jeep" className="travel-public-section mx-auto max-w-6xl scroll-mt-24 px-5 sm:px-8" data-no-deer>
+        <SectionHead eyebrow={jeepGarut.label} title={jeepGarut.title} note="siap offroad?" />
+        <p className="mx-auto -mt-3 max-w-2xl text-center text-sm leading-6 text-muted-foreground">{jeepGarut.description}</p>
+        <Reveal delay={80}><div className="relative mt-6 overflow-hidden rounded-3xl border-2 border-dashed border-border">
+          <img src={jeepConvoyUrl} alt="Ilustrasi konvoi jeep wisata di jalur pegunungan" className="h-40 w-full object-cover sm:h-60" loading="lazy" width={1200} height={540} />
+          <div className="absolute inset-0 bg-gradient-to-r from-brand-navy/80 via-brand-navy/40 to-transparent" />
+          <div className="absolute inset-y-0 left-0 flex max-w-sm flex-col justify-center gap-2 p-5 sm:max-w-md sm:p-8">
+            <p className={`${hand} text-lg text-brand-sky sm:text-2xl`}>satu jeep, tiga orang, satu cerita</p>
+            <p className="text-xs font-semibold leading-5 text-primary-foreground/90 sm:text-sm">{jeepGarut.minimum}</p>
+          </div>
+        </div></Reveal>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {jeepGarut.trips.map((trip, i) => <Reveal key={trip.name} delay={i * 60} className="h-full"><article className="wed-card-pop group flex h-full flex-col overflow-hidden rounded-3xl border-2 border-dashed border-border bg-card hover:border-brand/40">
+            <div className="relative aspect-[16/10] overflow-hidden">
+              <img src={tripPhotos[i] ?? landscapeUrl} alt={`Ilustrasi ${trip.name.toLowerCase()}`} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy" width={720} height={540} />
+              <span className="absolute left-3 top-3 rounded-full bg-card/90 px-2.5 py-1 text-[11px] font-bold text-brand-navy">0{i + 1} · {trip.hours} jam</span>
+              {trip.recommended && <span className="absolute right-3 top-3 rounded-full bg-primary px-2.5 py-1 text-[11px] font-semibold text-primary-foreground">Rekomendasi</span>}
+            </div>
+            <div className="flex flex-1 flex-col p-5">
+              <h3 className="text-lg font-semibold">{trip.name}</h3>
+              <p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">{trip.description}</p>
+              <p className="mt-4 text-xl font-bold text-primary">{formatRupiah(jeepSellPrice(trip.vendor))}<span className="text-sm font-medium text-muted-foreground">/orang</span></p>
+            </div>
+          </article></Reveal>)}
+        </div>
+        <p className="mt-4 text-center text-xs leading-5 text-muted-foreground">{content.photoNote}</p>
+        <div className="mt-6 grid gap-6 rounded-3xl border-2 border-dashed border-border bg-card p-5 md:grid-cols-[1fr_1.4fr]">
+          <div>
+            <h3 className="font-semibold">Sudah termasuk</h3>
+            <ul className="mt-3 space-y-2 text-sm">{jeepGarut.facilities.map(f => <li key={f} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{f}</li>)}</ul>
+            <p className="mt-4 text-xs font-semibold text-primary">{jeepGarut.minimum}</p>
+          </div>
+          <div>
+            <h3 className="font-semibold">{jeepGarut.addonsTitle}</h3>
+            <ul className="mt-3 divide-y divide-border text-sm">{jeepGarut.addons.map(a => <li key={a.name} className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 py-2"><span className="min-w-0">{a.name} <span className="text-xs text-muted-foreground">· {a.note}</span></span><span className="font-semibold">{formatRupiah(jeepSellPrice(a.vendor))}{a.perPerson ? "/orang" : ""}</span></li>)}</ul>
+          </div>
+        </div>
+      </section>
+
       <section id="travel-inspirasi" className="mx-auto max-w-5xl scroll-mt-24 px-6 py-12" data-no-deer>
         <Reveal><SectionHead eyebrow={content.inspirationLabel} title={content.inspirationTitle} note="pilih ceritamu" /></Reveal>
         <div className="grid gap-3 md:grid-cols-3 md:gap-4">
@@ -115,45 +154,6 @@ export default function TourTravelPage() {
             <StickerIcon icon={stepIcons[index] ?? MessageCircle} color={colors[index] ?? "#6366F1"} size="sm" delay={index} />
             <div className="min-w-0"><p className="text-[11px] font-bold text-brand">Langkah {index + 1}</p><h3 className="text-sm font-bold text-brand-navy">{step.title}</h3><p className="mt-1 text-xs leading-relaxed text-muted-foreground">{step.description}</p></div>
           </div></Reveal>)}
-        </div>
-      </section>
-
-      <section id="travel-jeep" className="travel-public-section mx-auto max-w-6xl scroll-mt-24 px-5 sm:px-8" data-no-deer>
-        <SectionHead eyebrow={jeepGarut.label} title={jeepGarut.title} note="siap offroad?" />
-        <p className="mx-auto -mt-3 max-w-2xl text-center text-sm leading-6 text-muted-foreground">{jeepGarut.description}</p>
-        <Reveal delay={80}><div className="relative mt-6 overflow-hidden rounded-3xl border-2 border-dashed border-border">
-          <img src={jeepConvoyUrl} alt="Ilustrasi konvoi jeep wisata di jalur pegunungan" className="h-40 w-full object-cover sm:h-60" loading="lazy" width={1200} height={540} />
-          <div className="absolute inset-0 bg-gradient-to-r from-brand-navy/80 via-brand-navy/40 to-transparent" />
-          <div className="absolute inset-y-0 left-0 flex max-w-sm flex-col justify-center gap-2 p-5 sm:max-w-md sm:p-8">
-            <p className={`${hand} text-lg text-brand-sky sm:text-2xl`}>satu jeep, tiga orang, satu cerita</p>
-            <p className="text-xs font-semibold leading-5 text-primary-foreground/90 sm:text-sm">{jeepGarut.minimum}</p>
-          </div>
-        </div></Reveal>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {jeepGarut.trips.map((trip, i) => <Reveal key={trip.name} delay={i * 60} className="h-full"><article className="wed-card-pop group flex h-full flex-col overflow-hidden rounded-3xl border-2 border-dashed border-border bg-card hover:border-brand/40">
-            <div className="relative aspect-[16/10] overflow-hidden">
-              <img src={tripPhotos[i] ?? landscapeUrl} alt={`Ilustrasi ${trip.name.toLowerCase()}`} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy" width={720} height={540} />
-              <span className="absolute left-3 top-3 rounded-full bg-card/90 px-2.5 py-1 text-[11px] font-bold text-brand-navy">0{i + 1} · {trip.hours} jam</span>
-              {trip.recommended && <span className="absolute right-3 top-3 rounded-full bg-primary px-2.5 py-1 text-[11px] font-semibold text-primary-foreground">Rekomendasi</span>}
-            </div>
-            <div className="flex flex-1 flex-col p-5">
-              <p className="text-xl font-bold text-primary">{formatRupiah(jeepSellPrice(trip.vendor))}<span className="text-sm font-medium text-muted-foreground">/orang</span></p>
-              <h3 className="mt-1 text-lg font-semibold">{trip.name}</h3>
-              <p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">{trip.description}</p>
-            </div>
-          </article></Reveal>)}
-        </div>
-        <p className="mt-4 text-center text-xs leading-5 text-muted-foreground">{content.photoNote}</p>
-        <div className="mt-6 grid gap-6 rounded-3xl border-2 border-dashed border-border bg-card p-5 md:grid-cols-[1fr_1.4fr]">
-          <div>
-            <h3 className="font-semibold">Sudah termasuk</h3>
-            <ul className="mt-3 space-y-2 text-sm">{jeepGarut.facilities.map(f => <li key={f} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{f}</li>)}</ul>
-            <p className="mt-4 text-xs font-semibold text-primary">{jeepGarut.minimum}</p>
-          </div>
-          <div>
-            <h3 className="font-semibold">{jeepGarut.addonsTitle}</h3>
-            <ul className="mt-3 divide-y divide-border text-sm">{jeepGarut.addons.map(a => <li key={a.name} className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 py-2"><span className="min-w-0">{a.name} <span className="text-xs text-muted-foreground">· {a.note}</span></span><span className="font-semibold">{formatRupiah(jeepSellPrice(a.vendor))}{a.perPerson ? "/orang" : ""}</span></li>)}</ul>
-          </div>
         </div>
       </section>
 
