@@ -209,7 +209,7 @@ function PackageCard({ plan, pkg }: { plan: TravelPlan; pkg: TravelPlan["package
     ...allExtras.map(name => { const e = pkg.extras.find(x => x.item === name); return [name, e ? lineTotal(e) : null] as [string, number | null]; }),
     [`Fee pengelolaan ${plan.feePercent}%`, t.fee],
   ];
-  return <article aria-label={pkg.name} className={`relative flex h-[min(560px,78svh)] min-h-[440px] min-w-0 flex-col overflow-hidden rounded-2xl border bg-card ${pkg.recommended ? "tp-pkg-featured" : "border-border"}`}>
+  return <article aria-label={pkg.name} className={`relative flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-card ${pkg.recommended ? "tp-pkg-featured" : "border-border"}`}>
     <div className={`shrink-0 border-b border-border p-5 sm:p-6 ${pkg.recommended ? "tp-dark" : ""}`}>
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2"><p className="min-w-0 text-lg font-semibold tracking-tight">{pkg.name}</p>{pkg.recommended && <span className="tp-badge shrink-0"><Award aria-hidden className="size-3.5" />Rekomendasi</span>}</div>
       <p className="mt-1 text-xs opacity-80">{pkg.tagline}</p>
@@ -217,7 +217,7 @@ function PackageCard({ plan, pkg }: { plan: TravelPlan; pkg: TravelPlan["package
       <p className="tp-figure text-3xl font-semibold">{rp(t.perPax)}</p>
       <p className="mt-1 text-sm opacity-80">Total {plan.pax} pax: <b>{rp(t.total)}</b></p>
     </div>
-    <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5">
+    <div className="flex-1 p-4 sm:p-5">
       <h4 className="text-xs font-bold uppercase tracking-wide text-primary">Ringkasan fasilitas</h4>
       <ul className="mt-3 space-y-2 text-sm leading-5">
         {[
