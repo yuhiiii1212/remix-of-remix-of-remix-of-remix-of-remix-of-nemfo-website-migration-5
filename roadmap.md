@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Pricelist klien: carousel satu kartu di HP dan dua di komputer, kartu ringkas dengan fasilitas lengkap yang bisa dibuka; tombol geser dan rincian diperiksa di 360/491/1280px, 11 tes tetap lulus.
+
 - [x] Pricelist klien Tour and Travel: rincian fasilitas per tingkatan, yang belum termasuk, bonus, dan kebutuhan acara yang perlu dikonfirmasi; harga tetap, 11 tes lulus dan penawaran dibuka di HP/komputer.
 - [ ] Pricelist klien: pembagian fasilitas dan harga baru untuk tiap tingkatan — menunggu rincian dari pemilik; sementara memakai perkiraan yang sudah ada.
 
