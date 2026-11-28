@@ -255,3 +255,5 @@
 - [x] Rencana, paket & harga klien terkunci di Tour and Travel (Elnusa Raker 17–19 Des)
 - [x] Opsi konsep acara + desain menarik untuk rencana klien
 - [x] Kotak Tour and Travel di menu grid, di sebelah Wedding Organizer
+
+- [x] Tour and Travel: kartu foto "Pilih suasana" dipresisikan — 177px di HP 491 (foto kiri, teks kanan), 390px di HP 360 (foto 16:9 di atas), desktop tetap 3 kolom

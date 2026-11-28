@@ -69,17 +69,17 @@ export default function TourTravelPage() {
 
       <section id="travel-inspirasi" className="mx-auto max-w-5xl scroll-mt-24 px-6 py-12" data-no-deer>
         <Reveal><SectionHead eyebrow={content.inspirationLabel} title={content.inspirationTitle} note="pilih ceritamu" /></Reveal>
-        <div className="grid gap-4 md:grid-cols-3">
-          {content.inspirations.map((item, index) => <Reveal key={index} delay={index * 60} className="h-full"><article className="wed-card-pop flex h-full flex-col overflow-hidden rounded-3xl border-2 border-dashed border-border bg-card hover:border-brand/40">
-            <div className="relative m-2 aspect-[4/3] overflow-hidden rounded-2xl">
+        <div className="grid gap-3 md:grid-cols-3 md:gap-4">
+          {content.inspirations.map((item, index) => <Reveal key={index} delay={index * 60} className="h-full"><article className="wed-card-pop flex h-full flex-col overflow-hidden rounded-3xl border-2 border-dashed border-border bg-card hover:border-brand/40 min-[420px]:flex-row md:flex-col">
+            <div className="relative m-2 aspect-[16/9] overflow-hidden rounded-2xl min-[420px]:aspect-auto min-[420px]:w-[36%] min-[420px]:self-stretch md:aspect-[4/3] md:w-auto">
               <img src={photos[index] ?? landscapeUrl} alt={`Ilustrasi ${item.title.toLowerCase()}`} className="h-full w-full object-cover" loading="lazy" width={1200} height={800} />
-              <span className="absolute bottom-3 left-3 rounded-full bg-card px-3 py-1 text-xs font-bold text-brand">{item.tag}</span>
+              <span className="absolute bottom-2 left-2 rounded-full bg-card px-2 py-0.5 text-[10px] font-bold text-brand md:bottom-3 md:left-3 md:px-3 md:py-1 md:text-xs">{item.tag}</span>
             </div>
-            <div className="flex flex-1 flex-col px-5 pb-5 pt-2">
-              <h3 className="text-lg font-extrabold text-brand-navy">{item.title}</h3>
-              <p className="mt-1 text-sm font-semibold text-brand">{item.subtitle}</p>
-              <p className="mb-5 mt-2 text-sm leading-6 text-muted-foreground">{item.description}</p>
-              <Button className="mt-auto w-full rounded-full" onClick={() => { setDestination(item.destination); consult(index === 2 ? tourTravel.services[1]?.title ?? service : service); }}>Rencanakan trip ini<ArrowUpRight /></Button>
+            <div className="flex min-w-0 flex-1 flex-col px-4 pb-4 pt-2 min-[420px]:px-3 min-[420px]:pb-3 min-[420px]:pt-1.5 md:px-5 md:pb-5 md:pt-2">
+              <h3 className="text-base font-extrabold leading-snug text-brand-navy min-[420px]:text-sm md:text-lg">{item.title}</h3>
+              <p className="mt-1 text-sm font-semibold text-brand min-[420px]:mt-0.5 min-[420px]:text-xs md:mt-1 md:text-sm">{item.subtitle}</p>
+              <p className="mb-4 mt-2 text-sm leading-6 text-muted-foreground min-[420px]:mb-3 min-[420px]:mt-1.5 min-[420px]:text-xs min-[420px]:leading-5 md:mb-5 md:mt-2 md:text-sm md:leading-6">{item.description}</p>
+              <Button className="mt-auto min-h-10 w-full rounded-full px-3 text-xs md:min-h-11 md:px-4 md:text-sm" onClick={() => { setDestination(item.destination); consult(index === 2 ? tourTravel.services[1]?.title ?? service : service); }}>Rencanakan trip ini<ArrowUpRight /></Button>
             </div>
           </article></Reveal>)}
         </div>
