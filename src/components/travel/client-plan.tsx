@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Lock, LockOpen, MapPinned, BedDouble, Bus, Compass, CircleCheck, ShoppingBag, Check, Award, X } from "lucide-react";
+import { Lock, LockOpen, MapPinned, BedDouble, Bus, Compass, CircleCheck, ShoppingBag, Check, Award, X, Link2, Clapperboard, Camera } from "lucide-react";
 import landscapeUrl from "@/assets/tour-travel-landscape.webp";
 import { Button } from "@/components/ui/button";
 import { openTravelPlan } from "@/lib/travel-plan.functions";
@@ -73,6 +73,22 @@ function PlanView({ plan }: { plan: TravelPlan }) {
     <h3 className="mt-8 flex items-center gap-2 text-xl font-bold"><Award className="size-5 text-primary" />Kenapa bersama Nempo</h3>
     <ul className="mt-3 grid gap-3 sm:grid-cols-2">{plan.advantages.map(a => <li key={a} className="flex gap-2 rounded-lg border border-border bg-card p-4 text-sm"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{a}</li>)}</ul>
 
+    {plan.bonus?.length ? <section className="mt-10">
+      <p className="text-xs font-bold tracking-wide text-primary">BONUS DARI NEMPO</p>
+      <h3 className="mt-2 text-2xl font-black leading-tight">Dokumentasi yang langsung bisa dipakai tim</h3>
+      <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">Agency lain biasanya mengirim file mentah beberapa hari setelah acara. Nempo merapikannya jadi satu halaman website dan merilis laporan di hari yang sama.</p>
+      <div className="travel-bonus-panel mt-5 grid gap-6 rounded-2xl p-5 sm:p-7 md:grid-cols-2" data-no-deer>
+        {plan.bonus.map(b => { const Icon = BONUS_ICONS[b.id] ?? Camera; return <article key={b.id} className="flex gap-4">
+          <span className="travel-bonus-icon grid size-11 shrink-0 place-items-center rounded-xl"><Icon className="size-5" strokeWidth={1.75} /></span>
+          <div>
+            <p className="text-base font-bold">{b.title}</p>
+            <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{b.description}</p>
+            <p className="travel-bonus-note mt-3 text-xs leading-5">{b.detail}</p>
+          </div>
+        </article>; })}
+      </div>
+    </section> : null}
+
     <h3 className="mt-8 flex items-center gap-2 text-xl font-bold"><Bus className="size-5 text-primary" />Opsi bus</h3>
     <div className="mt-3 grid gap-4 sm:grid-cols-2">{plan.buses.map(b => <article key={b.id} className="rounded-lg border border-border bg-card p-5 text-sm">
       <p className="font-bold">{b.name}</p>
@@ -128,6 +144,8 @@ function PackageCard({ plan, pkg }: { plan: TravelPlan; pkg: TravelPlan["package
     </div>
   </article>;
 }
+
+const BONUS_ICONS: Record<string, typeof Bus> = { "dokumentasi-digital": Link2, "live-report": Clapperboard };
 
 function Info({ icon: Icon, title, text }: { icon: typeof Bus; title: string; text: string }) {
   return <article className="rounded-lg border border-border bg-card p-5"><h3 className="flex items-center gap-2 font-bold"><Icon className="size-4 text-primary" />{title}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{text}</p></article>;

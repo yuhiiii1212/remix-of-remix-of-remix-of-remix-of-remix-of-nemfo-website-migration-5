@@ -55,6 +55,9 @@
 .travel-photo-caption { color: var(--travel-on-photo); background: color-mix(in oklch, var(--travel-photo-shade) 66%, transparent); }
 .travel-label-warm { background: var(--travel-warm); color: var(--travel-warm-ink); }
 .travel-label-sky { background: var(--travel-sky); color: var(--travel-sky-ink); }
+.travel-bonus-panel { border: 1px solid var(--color-border); background: linear-gradient(120deg, color-mix(in oklch, var(--travel-warm) 42%, var(--color-card)) 0%, var(--color-card) 46%, color-mix(in oklch, var(--travel-sky) 42%, var(--color-card)) 100%); }
+.travel-bonus-icon { background: color-mix(in oklch, var(--color-primary) 14%, var(--color-card)); border: 1px solid color-mix(in oklch, var(--color-primary) 28%, var(--color-card)); color: var(--color-primary); }
+.travel-bonus-note { border-left: 2px solid color-mix(in oklch, var(--color-primary) 45%, transparent); padding-left: 0.65rem; color: var(--color-muted-foreground); }
 .travel-image { transition: transform 550ms ease; }
 .travel-item:hover .travel-image { transform: scale(1.035); }
 @media (prefers-reduced-motion: reduce) { .travel-image { transition: none; } .travel-item:hover .travel-image { transform: none; } }

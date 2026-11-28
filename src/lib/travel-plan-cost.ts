@@ -2,11 +2,13 @@
 export type CostLine = { item: string; detail: string; qty: number; unit: string; price: number };
 export type BusOption = { id: string; name: string; capacity: number; buses: number; pricePerBusPerDay: number; days: number };
 export type TravelPackage = { id: string; name: string; tagline: string; busId: string | null; recommended?: boolean; extras: CostLine[]; perks: string[] };
+export type TravelBonus = { id: string; title: string; description: string; detail: string };
 export type TravelPlan = {
   client: string; title: string; dates: string; pax: number; status: string;
   itinerary: { day: string; items: string[] }[];
   rooms: string; extraActivities: string[]; souvenir: string;
   concepts: { name: string; mood: string; description: string; highlights: string[] }[]; packages: TravelPackage[]; advantages: string[];
+  bonus?: TravelBonus[];
   costs: CostLine[]; feePercent: number; buses: BusOption[]; notes: string[];
 };
 

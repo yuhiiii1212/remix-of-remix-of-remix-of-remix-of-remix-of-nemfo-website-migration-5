@@ -59,6 +59,20 @@ const elnusa: TravelPlan = {
     "Rincian biaya terbuka, bisa disesuaikan dengan anggaran",
     "Tour leader mendampingi rombongan dari berangkat sampai pulang",
   ],
+  bonus: [
+    {
+      id: "dokumentasi-digital",
+      title: "Dokumentasi digital dalam satu tautan",
+      description: "Semua foto dan video kegiatan dirapikan menjadi satu halaman website. Cukup bagikan tautannya, seluruh tim bisa membuka, menyimpan, dan membagikan hasilnya sendiri-sendiri tanpa menunggu file dikirim satu per satu.",
+      detail: "Halaman dokumentasi dibuat khusus untuk kegiatan Anda dan bisa dibuka di ponsel maupun laptop.",
+    },
+    {
+      id: "live-report",
+      title: "Live report kegiatan, edit hari yang sama",
+      description: "Tim dokumentasi Nempo meliput jalannya acara dan merilis laporan singkat di hari yang sama, jadi cerita kegiatan sudah bisa dibagikan saat suasananya masih hangat.",
+      detail: "Jumlah laporan dan waktu terbitnya dikonfirmasi bersama tim sebelum hari-H.",
+    },
+  ],
   notes: ["Semua harga adalah perkiraan dan dapat berubah setelah konfirmasi vendor.", "Bus sudah termasuk BBM, tol, parkir, dan driver.", "Belum termasuk belanja oleh-oleh pribadi dan tiket masuk tambahan."],
 };
 
