@@ -11,3 +11,13 @@ describe("harga jual jeep", () => {
     expect(jeepSellPrice(15000)).toBe(20000);
   });
 });
+
+import { jeepBookingEstimate } from "./jeep-garut";
+describe("jeepBookingEstimate", () => {
+  it("rute 180rb × 5 + snack 20rb × 5 + fotografer 720rb", () => {
+    expect(jeepBookingEstimate({ trip: "Gunung Guntur", people: 5, addons: ["Snack", "Fotografer"] })).toBe(180000 * 5 + 20000 * 5 + 720000);
+  });
+  it("0 saat peserta kosong", () => {
+    expect(jeepBookingEstimate({ trip: "Gunung Guntur", people: 0, addons: [] })).toBe(0);
+  });
+});

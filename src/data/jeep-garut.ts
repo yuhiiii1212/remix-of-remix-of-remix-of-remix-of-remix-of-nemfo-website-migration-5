@@ -32,3 +32,32 @@ export const jeepGarut = {
   ],
   minimum: "1 jeep minimal 3 orang",
 };
+
+export type JeepBooking = { name: string; trip: string; date: string; people: number; addons: string[]; notes: string };
+
+/** Perkiraan total: harga rute × peserta + tambahan per orang × peserta + tambahan flat. */
+export function jeepBookingEstimate(b: Pick<JeepBooking, "trip" | "people" | "addons">) {
+  const trip = jeepGarut.trips.find(t => t.name === b.trip);
+  const people = Math.max(0, Math.floor(b.people) || 0);
+  if (!trip || people === 0) return 0;
+  let total = jeepSellPrice(trip.vendor) * people;
+  for (const a of jeepGarut.addons) if (b.addons.includes(a.name)) total += jeepSellPrice(a.vendor) * (a.perPerson ? people : 1);
+  return total;
+}
+
+export function jeepBookingWaUrl(b: JeepBooking, baseUrl: string) {
+  const url = new URL(baseUrl);
+  const total = jeepBookingEstimate(b);
+  url.searchParams.set("text", [
+    "Halo Nempo, saya ingin booking Wisata Jeep Garut.",
+    `Nama: ${b.name.trim()}`,
+    `Rute: ${b.trip}`,
+    `Tanggal: ${b.date || "Fleksibel"}`,
+    `Jumlah peserta: ${b.people} orang`,
+    `Tambahan: ${b.addons.length ? b.addons.join(", ") : "Tidak ada"}`,
+    b.notes.trim() ? `Catatan: ${b.notes.trim()}` : "",
+    total ? `Perkiraan total: ${formatRupiah(total)}` : "",
+    "Mohon konfirmasi ketersediaan jadwalnya.",
+  ].filter(Boolean).join("\n"));
+  return url.toString();
+}

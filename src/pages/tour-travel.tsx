@@ -16,7 +16,8 @@ import { Burst, Reveal, Ring, SectionHead, StickerIcon, eoIconCss, hand } from "
 import { Layout } from "@/components/layout";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
-import { jeepGarut, jeepSellPrice, formatRupiah } from "@/data/jeep-garut";
+import { jeepGarut, jeepSellPrice, formatRupiah, jeepBookingEstimate, jeepBookingWaUrl } from "@/data/jeep-garut";
+import { NEMPO_CONSULT_URL } from "@/lib/contact";
 import { tourTravel, travelEditorial as content, tourTravelConsultUrl } from "@/data/tour-travel";
 
 const icons = [Compass, Users, MapPinned, Route];
@@ -35,6 +36,13 @@ export default function TourTravelPage() {
   const [participants, setParticipants] = useState("");
   const [date, setDate] = useState("");
   const [notes, setNotes] = useState("");
+  const [bName, setBName] = useState("");
+  const [bTrip, setBTrip] = useState(jeepGarut.trips.find(t => t.recommended)?.name ?? jeepGarut.trips[0]?.name ?? "");
+  const [bDate, setBDate] = useState("");
+  const [bPeople, setBPeople] = useState("3");
+  const [bAddons, setBAddons] = useState<string[]>([]);
+  const [bNotes, setBNotes] = useState("");
+  const bTotal = jeepBookingEstimate({ trip: bTrip, people: Number(bPeople), addons: bAddons });
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   const consult = (title: string) => { setService(title); scrollTo("travel-konsultasi"); };
 
@@ -112,6 +120,24 @@ export default function TourTravelPage() {
             <ul className="mt-3 divide-y divide-border text-sm">{jeepGarut.addons.map(a => <li key={a.name} className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 py-2"><span className="min-w-0">{a.name} <span className="text-xs text-muted-foreground">· {a.note}</span></span><span className="font-semibold">{formatRupiah(jeepSellPrice(a.vendor))}{a.perPerson ? "/orang" : ""}</span></li>)}</ul>
           </div>
         </div>
+        <form id="booking-jeep" aria-label="Booking Wisata Jeep" className="mt-6 scroll-mt-24 rounded-3xl border-2 border-dashed border-primary/40 bg-card p-5 sm:p-6" data-no-deer onSubmit={event => { event.preventDefault(); window.open(jeepBookingWaUrl({ name: bName, trip: bTrip, date: bDate, people: Number(bPeople), addons: bAddons, notes: bNotes }, NEMPO_CONSULT_URL), "_blank", "noopener,noreferrer"); }}>
+          <h3 className="text-xl font-bold text-brand-navy">Booking Wisata Jeep</h3>
+          <p className="mt-1 text-sm text-muted-foreground">Isi formulir, lalu pesanan terkirim ke WhatsApp NEMPO untuk konfirmasi jadwal.</p>
+          <div className="mt-5 grid gap-4 sm:grid-cols-2">
+            <div className="min-w-0"><label htmlFor="jeep-name" className="mb-2 block text-sm font-semibold">Nama pemesan</label><input id="jeep-name" required maxLength={80} className={inputClass} placeholder="Nama kamu" value={bName} onChange={e => setBName(e.target.value)} /></div>
+            <div className="min-w-0"><label htmlFor="jeep-trip" className="mb-2 block text-sm font-semibold">Rute</label><select id="jeep-trip" className={inputClass} value={bTrip} onChange={e => setBTrip(e.target.value)}>{jeepGarut.trips.map(t => <option key={t.name} value={t.name}>{t.name} · {formatRupiah(jeepSellPrice(t.vendor))}</option>)}</select></div>
+            <div className="min-w-0"><label htmlFor="jeep-date" className="mb-2 block text-sm font-semibold">Tanggal</label><input id="jeep-date" type="date" required className={inputClass} value={bDate} onChange={e => setBDate(e.target.value)} /></div>
+            <div className="min-w-0"><label htmlFor="jeep-people" className="mb-2 block text-sm font-semibold">Jumlah peserta</label><input id="jeep-people" type="number" min={3} max={500} required className={inputClass} value={bPeople} onChange={e => setBPeople(e.target.value)} /></div>
+          </div>
+          <fieldset className="mt-4"><legend className="mb-2 text-sm font-semibold">Tambahan (opsional)</legend>
+            <div className="grid gap-2 sm:grid-cols-2">{jeepGarut.addons.map(a => <label key={a.name} className="flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm"><input type="checkbox" className="size-4 shrink-0 accent-primary" checked={bAddons.includes(a.name)} onChange={e => setBAddons(prev => e.target.checked ? [...prev, a.name] : prev.filter(x => x !== a.name))} /><span className="min-w-0 flex-1">{a.name}</span><span className="shrink-0 text-xs font-semibold">{formatRupiah(jeepSellPrice(a.vendor))}{a.perPerson ? "/org" : ""}</span></label>)}</div>
+          </fieldset>
+          <div className="mt-4"><label htmlFor="jeep-notes" className="mb-2 block text-sm font-semibold">Catatan (opsional)</label><textarea id="jeep-notes" rows={2} maxLength={1000} className="w-full rounded-md border border-input bg-background p-3 text-base text-foreground" placeholder="Titik jemput, jam, kebutuhan khusus…" value={bNotes} onChange={e => setBNotes(e.target.value)} /></div>
+          <div className="mt-5 grid gap-3 sm:flex sm:items-center sm:justify-between">
+            <p className="text-sm">Perkiraan total: <span className="text-lg font-bold text-primary">{formatRupiah(bTotal)}</span></p>
+            <Button type="submit" size="lg"><MessageCircle />Booking via WhatsApp<ArrowRight /></Button>
+          </div>
+        </form>
       </section>
 
       <section id="travel-inspirasi" className="mx-auto max-w-5xl scroll-mt-24 px-6 py-12" data-no-deer>
