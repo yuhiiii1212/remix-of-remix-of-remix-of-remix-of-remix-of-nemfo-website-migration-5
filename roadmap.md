@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Setelah remix: basis data baru kosong (skema ada, 0 baris, 0 akun). Jalankan `database/restore-after-remix.sql` + isi `page_content` tour-travel + catat 13 media dari pointer proyek ini; terverifikasi 11 banner, 7 mitra, 11 portofolio, 1 acara, 1 teks halaman, 1 daftar admin, 1 arsip media, dan Beranda/Portofolio terbuka di browser.
+
 - [x] Tambahkan tiga benefit kreatif NEMPO dan empat agenda pilihan di halaman klien; terpisah dari bonus gratis, harga paket tetap, 21 tes lulus, diperiksa dengan kode akses di HP 488px dan komputer 1280px.
 
 - [x] Percantik halaman utama Tour and Travel dengan gaya web kreatif NEMPO; foto, bonus, pilihan trip, FAQ dan rincian WhatsApp diperiksa di HP 360/491px dan komputer 1280px.
