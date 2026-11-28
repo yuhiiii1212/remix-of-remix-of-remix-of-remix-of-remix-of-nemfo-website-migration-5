@@ -257,3 +257,5 @@
 - [x] Kotak Tour and Travel di menu grid, di sebelah Wedding Organizer
 
 - [x] Tour and Travel: kartu foto "Pilih suasana" dipresisikan — 177px di HP 491 (foto kiri, teks kanan), 390px di HP 360 (foto 16:9 di atas), desktop tetap 3 kolom
+- [x] Tour and Travel: bagian Wisata Jeep diisi foto — 7 ilustrasi (konvoi + 6 rute) dipasang di kartu rute dan pita judul, 7/7 termuat di HP 390 dan komputer 1280, tanpa overflow
+- [x] Remix: basis data dipulihkan dari database/restore-after-remix.sql + media_archive dari src/data/media-archive.json (banners 11, partners 7, portfolio_events 11, events 1, page_content 1, admin_allowlist 1, media_archive 1)
