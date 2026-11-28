@@ -194,7 +194,7 @@ function PackageCarousel({ plan }: { plan: TravelPlan }) {
       </div>
     </div>
     <CarouselContent className="-ml-4 items-stretch py-1">
-      {plan.packages.map(pkg => <CarouselItem key={pkg.id} className="basis-full pl-4 md:basis-1/2"><PackageCard plan={plan} pkg={pkg} /></CarouselItem>)}
+      {plan.packages.map(pkg => <CarouselItem key={pkg.id} className="flex basis-full pl-4 md:basis-1/2"><PackageCard plan={plan} pkg={pkg} /></CarouselItem>)}
     </CarouselContent>
   </Carousel>;
 }
@@ -209,7 +209,7 @@ function PackageCard({ plan, pkg }: { plan: TravelPlan; pkg: TravelPlan["package
     ...allExtras.map(name => { const e = pkg.extras.find(x => x.item === name); return [name, e ? lineTotal(e) : null] as [string, number | null]; }),
     [`Fee pengelolaan ${plan.feePercent}%`, t.fee],
   ];
-  return <article aria-label={pkg.name} className={`relative flex min-w-0 flex-col overflow-hidden rounded-2xl border bg-card ${pkg.recommended ? "tp-pkg-featured" : "border-border"}`}>
+  return <article aria-label={pkg.name} className={`relative flex min-w-0 flex-1 flex-col overflow-hidden rounded-2xl border bg-card ${pkg.recommended ? "tp-pkg-featured" : "border-border"}`}>
     <div className={`shrink-0 border-b border-border p-5 sm:p-6 ${pkg.recommended ? "tp-dark" : ""}`}>
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2"><p className="min-w-0 text-lg font-semibold tracking-tight">{pkg.name}</p>{pkg.recommended && <span className="tp-badge shrink-0"><Award aria-hidden className="size-3.5" />Rekomendasi</span>}</div>
       <p className="mt-1 text-xs opacity-80">{pkg.tagline}</p>

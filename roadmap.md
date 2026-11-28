@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Percantik halaman utama Tour and Travel dengan gaya web kreatif NEMPO; foto, bonus, pilihan trip, FAQ dan rincian WhatsApp diperiksa di HP 360/491px dan komputer 1280px.
+- [x] Samakan tinggi kartu paket klien Tour and Travel mengikuti kartu terpanjang tanpa memotong isi; tinggi sama saat tertutup maupun rincian terbuka di 360/491/1280px, 19 tes lulus.
+
 - [x] Proposal klien Tour and Travel: ketentuan pembayaran DP 30% dan pelunasan H-7, rundown resmi dikirim setelah DP diterima; tabel di komputer, kartu per paket di HP — 11 tes lulus, diperiksa di HP 491px & komputer 1280px.
 
 - [x] Pricelist klien: carousel satu kartu di HP dan dua di komputer, kartu ringkas dengan fasilitas lengkap yang bisa dibuka; tombol geser dan rincian diperiksa di 360/491/1280px, 11 tes tetap lulus.

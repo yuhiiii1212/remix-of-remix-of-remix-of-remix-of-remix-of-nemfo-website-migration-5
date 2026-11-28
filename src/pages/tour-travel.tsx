@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowDown, ArrowRight, Check, Clapperboard, Compass, Link2, MapPinned, MessageCircle, Route, Users } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, Clapperboard, Compass, Link2, MapPinned, MessageCircle, Route, Users } from "lucide-react";
 import landscapeUrl from "@/assets/tour-travel-landscape.webp";
 import friendsUrl from "@/assets/tour-friends.webp";
 import coastUrl from "@/assets/tour-coast.webp";
@@ -25,47 +25,55 @@ export default function TourTravelPage() {
   const consult = (title: string) => { setService(title); scrollTo("travel-konsultasi"); };
 
   return <Layout>
-    <main className="travel-page bg-background text-foreground">
-      <section className="travel-hero relative isolate overflow-hidden">
+    <main className="travel-page travel-public bg-background text-foreground">
+      <section className="travel-hero travel-public-hero relative isolate overflow-hidden" data-no-deer>
         <img src={landscapeUrl} alt="Ilustrasi lanskap perkebunan teh dan pegunungan Jawa Barat" className="absolute inset-0 -z-20 h-full w-full object-cover" fetchPriority="high" />
         <div className="travel-hero-shade absolute inset-0 -z-10" />
-        <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-16 lg:py-20">
-          <p className="flex items-center gap-2 text-xs font-bold tracking-wide"><Compass className="size-4" />NEMPO · {tourTravel.status}</p>
-          <h1 className="mt-5 text-4xl font-black leading-tight sm:text-5xl lg:text-6xl">{tourTravel.title}</h1>
-          <p className="mt-3 max-w-lg text-xl font-semibold leading-snug sm:text-2xl">{content.heroLine}</p>
+        <div className="travel-hero-inner mx-auto max-w-6xl px-5 sm:px-8">
+          <p className="travel-hero-brand flex items-center gap-2 text-xs font-semibold"><Compass className="size-5" />NEMPO · {tourTravel.status}</p>
+          <h1 className="travel-public-title mt-6 text-5xl font-semibold leading-[1.08] sm:text-6xl lg:text-7xl">{tourTravel.title}</h1>
+          <p className="travel-hero-line mt-5 max-w-lg text-xl font-medium leading-snug sm:text-2xl">{content.heroLine}</p>
           <p className="mt-4 max-w-lg text-sm leading-6 sm:text-base sm:leading-7">{content.heroDescription}</p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Button size="lg" onClick={() => consult(service)}><MessageCircle />{content.heroButton}<ArrowRight /></Button>
-            <Button variant="ghost" className="border border-current/40" onClick={() => scrollTo("travel-inspirasi")}>Lihat inspirasi<ArrowDown /></Button>
+            <Button size="lg" className="travel-hero-cta" onClick={() => consult(service)}>{content.heroButton}<ArrowUpRight /></Button>
+            <Button variant="ghost" className="travel-hero-secondary" onClick={() => scrollTo("travel-inspirasi")}>Lihat inspirasi<ArrowDown /></Button>
           </div>
           <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium">
             {["Rute fleksibel", "Untuk keluarga & rombongan", "Konsultasi langsung"].map(label => <span key={label} className="flex items-center gap-1.5"><Check className="size-3.5" />{label}</span>)}
           </div>
+          <p className="travel-hero-location mt-8 flex items-center gap-2 text-xs"><MapPinned className="size-4" />Berangkat dari ide. Pulang dengan cerita.</p>
         </div>
       </section>
 
-      <section id="travel-inspirasi" className="mx-auto max-w-6xl scroll-mt-24 px-5 py-10 sm:px-8 sm:py-14">
+      <div className="travel-promise-band" data-no-deer>
+        <div className="mx-auto grid max-w-6xl grid-cols-3 gap-3 px-5 py-6 sm:px-8 sm:py-8">
+          {[{ icon: Route, title: "Trip sesuai kamu", note: "Rute & agenda fleksibel" }, { icon: Users, title: "Seru bareng tim", note: "Keluarga hingga gathering" }, { icon: Clapperboard, title: "Cerita ikut pulang", note: "Bonus dokumentasi digital" }].map(item => <div key={item.title} className="travel-promise flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3"><item.icon className="size-5 shrink-0 text-primary" strokeWidth={1.5} /><div><p className="text-xs font-semibold sm:text-sm">{item.title}</p><p className="mt-1 hidden text-xs text-muted-foreground sm:block">{item.note}</p></div></div>)}
+        </div>
+      </div>
+
+      <section id="travel-inspirasi" className="travel-public-section mx-auto max-w-6xl scroll-mt-24 px-5 sm:px-8" data-no-deer>
         <p className="text-xs font-bold tracking-wide text-primary">{content.inspirationLabel}</p>
-        <h2 className="mt-3 max-w-2xl text-3xl font-bold leading-tight">{content.inspirationTitle}</h2>
+        <h2 className="mt-3 max-w-2xl text-3xl font-semibold leading-tight sm:text-4xl">{content.inspirationTitle}</h2>
         <p className="mt-3 max-w-xl text-sm leading-6 text-muted-foreground">{content.inspirationDescription}</p>
         <div className="mt-7 grid gap-5 md:grid-cols-3">
-          {content.inspirations.map((item, index) => <article key={index} className="travel-item flex flex-col overflow-hidden rounded-lg border border-border bg-card text-card-foreground">
-            <div className="relative aspect-[3/2] overflow-hidden">
+          {content.inspirations.map((item, index) => <article key={index} className="travel-item travel-inspiration flex flex-col overflow-hidden rounded-lg border border-border bg-card text-card-foreground">
+            <div className="travel-inspiration-photo relative aspect-[4/3] overflow-hidden">
               <img src={photos[index] ?? landscapeUrl} alt={`Ilustrasi ${item.title.toLowerCase()}`} className="travel-image h-full w-full object-cover" loading="lazy" width={1200} height={800} />
               <span className="travel-photo-caption absolute bottom-3 left-3 rounded-sm px-2.5 py-1.5 text-xs font-medium">{item.tag}</span>
+              <span className="travel-photo-number absolute right-4 top-4 text-sm font-medium">0{index + 1}</span>
             </div>
             <div className="flex flex-1 flex-col p-5">
-              <h3 className="text-xl font-bold">{item.title}</h3>
+              <h3 className="text-xl font-semibold">{item.title}</h3>
               <p className="mt-2 text-sm font-medium text-primary">{item.subtitle}</p>
               <p className="mb-5 mt-3 text-sm leading-6 text-muted-foreground">{item.description}</p>
-              <Button variant="outline" className="mt-auto w-full justify-between" onClick={() => { setDestination(item.destination); consult(index === 2 ? tourTravel.services[1]?.title ?? service : service); }}>Saya tertarik<ArrowRight /></Button>
+              <Button variant="ghost" className="mt-auto w-full justify-between border-t border-border px-0 text-primary" onClick={() => { setDestination(item.destination); consult(index === 2 ? tourTravel.services[1]?.title ?? service : service); }}>Rencanakan trip ini<ArrowUpRight /></Button>
             </div>
           </article>)}
         </div>
         <p className="mt-4 text-xs leading-5 text-muted-foreground">{content.photoNote}</p>
       </section>
 
-      <section className="border-y border-border bg-secondary text-secondary-foreground">
+      <section className="travel-services-band border-y border-border bg-secondary text-secondary-foreground" data-no-deer>
         <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
           <p className="text-xs font-bold tracking-wide text-primary">{content.serviceLabel}</p>
           <h2 className="mt-3 text-3xl font-bold leading-tight">{tourTravel.servicesTitle}</h2>
@@ -73,10 +81,10 @@ export default function TourTravelPage() {
           <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {tourTravel.services.map((item, index) => {
               const Icon = icons[index] ?? Compass;
-              return <article key={index} className="flex flex-col rounded-lg border border-border bg-card p-5 text-card-foreground">
-                <div className="flex items-center justify-between"><Icon className="size-7 text-primary" /><span className="text-xs font-medium text-muted-foreground">0{index + 1}</span></div>
-                <h3 className="mt-5 text-xl font-bold">{item.title}</h3>
-                <span className={`mt-3 w-fit rounded-sm px-2 py-1 text-xs font-medium ${index % 2 === 0 ? "travel-label-warm" : "travel-label-sky"}`}>{content.serviceTags[index]}</span>
+              return <article key={index} className="travel-service flex flex-col p-5">
+                <div className="flex items-center justify-between"><span className="travel-service-icon grid size-12 place-items-center rounded-lg"><Icon className="size-6" strokeWidth={1.5} /></span><span className="text-xs font-medium text-muted-foreground">0{index + 1}</span></div>
+                <h3 className="mt-5 text-xl font-semibold">{item.title}</h3>
+                <span className="mt-3 text-xs font-medium text-primary">{content.serviceTags[index]}</span>
                 <p className="mb-5 mt-3 text-sm leading-6 text-muted-foreground">{item.description}</p>
                 <Button variant="ghost" className="mt-auto justify-between border-t border-border px-0" onClick={() => consult(item.title)}>Tanya perjalanan<ArrowRight /></Button>
               </article>;
@@ -85,30 +93,32 @@ export default function TourTravelPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14" data-no-deer>
+      <section className="travel-public-section mx-auto max-w-6xl px-5 sm:px-8" data-no-deer>
         <div className="grid gap-8 md:grid-cols-[1fr_1.3fr]">
-          <div><Compass className="size-9 text-primary" /><h2 className="mt-4 text-3xl font-bold leading-tight">{content.planningTitle}</h2><p className="mt-4 text-sm leading-7 text-muted-foreground">{content.planningDescription}</p></div>
-          <ol className="space-y-6">{content.steps.map((step, index) => <li key={index} className="flex gap-4"><span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-sm font-bold text-primary">0{index + 1}</span><div className="border-b border-border pb-5"><h3 className="text-lg font-bold">{step.title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{step.description}</p></div></li>)}</ol>
+          <div><p className="travel-section-label text-xs font-semibold text-primary">DARI IDE JADI PERJALANAN</p><h2 className="mt-4 text-3xl font-semibold leading-tight">{content.planningTitle}</h2><p className="mt-4 text-sm leading-7 text-muted-foreground">{content.planningDescription}</p></div>
+          <ol className="travel-planning space-y-6">{content.steps.map((step, index) => <li key={index} className="relative flex gap-4"><span className="travel-step-number flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold">0{index + 1}</span><div className="flex-1 border-b border-border pb-5"><h3 className="text-lg font-semibold">{step.title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{step.description}</p></div></li>)}</ol>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+      <section className="travel-public-bonus" data-no-deer>
+        <div className="travel-public-section mx-auto max-w-6xl px-5 sm:px-8">
         <p className="text-xs font-bold tracking-wide text-primary">{content.bonusLabel}</p>
-        <h2 className="mt-3 max-w-2xl text-3xl font-black leading-tight">{content.bonusTitle}</h2>
+        <h2 className="mt-3 max-w-2xl text-3xl font-semibold leading-tight sm:text-4xl">{content.bonusTitle}</h2>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">{content.bonusDescription}</p>
-        <div className="travel-bonus-panel mt-6 grid gap-6 rounded-2xl p-5 sm:p-7 md:grid-cols-2" data-no-deer>
+        <div className="travel-bonus-panel mt-8 grid gap-8 md:grid-cols-2" data-no-deer>
           {content.bonus.map((item) => { const Icon = bonusIcons[item.id] ?? Link2; return <article key={item.id} className="flex gap-4">
             <span className="travel-bonus-icon grid size-11 shrink-0 place-items-center rounded-xl"><Icon className="size-5" strokeWidth={1.75} /></span>
             <div>
-              <p className="text-base font-bold">{item.title}</p>
+              <h3 className="text-lg font-semibold">{item.title}</h3>
               <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{item.description}</p>
               <p className="travel-bonus-note mt-3 text-xs leading-5">{item.detail}</p>
             </div>
           </article>; })}
         </div>
+        </div>
       </section>
 
-      <section id="travel-konsultasi" className="scroll-mt-24 border-y border-border bg-secondary text-secondary-foreground">
+      <section id="travel-konsultasi" className="travel-consult-band scroll-mt-24 border-b border-border bg-secondary text-secondary-foreground" data-no-deer>
         <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 sm:px-8 sm:py-14 md:grid-cols-2">
           <div>
             <p className="text-xs font-bold tracking-wide text-primary">{content.formLabel}</p>
@@ -117,7 +127,7 @@ export default function TourTravelPage() {
             <img src={friendsUrl} alt="Ilustrasi teman berjalan bersama di jalur pegunungan" width={1200} height={800} loading="lazy" className="mt-6 hidden aspect-[3/2] w-full rounded-lg object-cover md:block" />
             <p className="mt-5 flex items-center gap-2 text-sm font-medium text-primary"><MessageCircle className="size-4 shrink-0" />{content.formNote}</p>
           </div>
-          <form className="min-w-0 space-y-4" onSubmit={event => { event.preventDefault(); window.open(tourTravelConsultUrl(service, destination, participants, date, notes), "_blank", "noopener,noreferrer"); }}>
+          <form className="travel-consult-form min-w-0 space-y-4" onSubmit={event => { event.preventDefault(); window.open(tourTravelConsultUrl(service, destination, participants, date, notes), "_blank", "noopener,noreferrer"); }}>
             <div><label htmlFor="travel-service" className="mb-2 block text-sm font-semibold">Jenis perjalanan</label><select id="travel-service" className={inputClass} value={service} onChange={event => setService(event.target.value)}>{tourTravel.services.map((item, index) => <option key={index}>{item.title}</option>)}</select></div>
             <div><label htmlFor="travel-destination" className="mb-2 block text-sm font-semibold">Tujuan perjalanan</label><input id="travel-destination" className={inputClass} placeholder="Tujuan pilihanmu atau masih ingin diskusi" value={destination} maxLength={150} onChange={event => setDestination(event.target.value)} /></div>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -132,13 +142,13 @@ export default function TourTravelPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
-        <div className="flex flex-col gap-4 rounded-xl border border-border bg-card p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="travel-client-entry flex flex-col gap-5 border-y border-border py-7 sm:flex-row sm:items-center sm:justify-between" data-no-deer>
           <div><p className="flex items-center gap-2 text-xs font-bold tracking-wide text-primary"><Lock className="size-4" />KHUSUS KLIEN</p><h2 className="mt-2 text-2xl font-bold">Rencana & harga perjalanan Anda</h2><p className="mt-1 text-sm text-muted-foreground">Sudah berkonsultasi? Buka proposal dengan kode akses dari tim Nempo.</p></div>
           <Button asChild size="lg"><Link href="/tour-travel/klien">Masukkan kode akses<ArrowRight /></Link></Button>
         </div>
       </section>
 
-      <section className="mx-auto grid max-w-6xl gap-6 px-5 py-10 sm:px-8 sm:py-14 md:grid-cols-[1fr_1.3fr]">
+      <section className="travel-faq mx-auto grid max-w-6xl gap-6 px-5 pb-14 sm:px-8 md:grid-cols-[1fr_1.3fr]" data-no-deer>
         <div><p className="text-xs font-bold tracking-wide text-primary">TANYA JAWAB</p><h2 className="mt-3 text-3xl font-bold leading-tight">{content.faqTitle}</h2></div>
         <Accordion type="single" collapsible>{content.faqs.map((item, index) => <AccordionItem key={index} value={`faq-${index}`} className="border-border"><AccordionTrigger className="text-left text-base font-semibold">{item.question}</AccordionTrigger><AccordionContent className="text-sm leading-7 text-muted-foreground">{item.answer}</AccordionContent></AccordionItem>)}</Accordion>
       </section>
