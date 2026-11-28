@@ -4,6 +4,7 @@ export type BusOption = { id: string; name: string; capacity: number; buses: num
 export type TravelPackage = { id: string; name: string; tagline: string; busId: string | null; recommended?: boolean; extras: CostLine[]; perks: string[] };
 export type TravelBonus = { id: string; title: string; description: string; detail: string };
 export type PlanOption = { id: string; name: string; description: string };
+export type TravelAgenda = PlanOption & { timing: string; requirements: string; includedByDefault: false };
 export type PaymentTerms = { dpPercent: number; balanceDue: string; rundownNote: string };
 export type TravelPlan = {
   client: string; title: string; dates: string; pax: number; status: string;
@@ -11,6 +12,8 @@ export type TravelPlan = {
   rooms: string; extraActivities: string[]; souvenir: string;
   concepts: { name: string; mood: string; description: string; highlights: string[] }[]; packages: TravelPackage[]; advantages: string[];
   bonus?: TravelBonus[];
+  creativeBenefits?: TravelBonus[];
+  agendaOptions?: TravelAgenda[];
   payment?: PaymentTerms;
   entertainment?: PlanOption[];
   mcOptions?: PlanOption[];

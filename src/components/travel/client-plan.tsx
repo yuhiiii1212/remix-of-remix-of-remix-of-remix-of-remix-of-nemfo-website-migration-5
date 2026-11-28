@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Lock, LockOpen, MapPinned, BedDouble, Bus, Compass, CircleCheck, ShoppingBag, Check, Award, X, Link2, Clapperboard, Camera, Drum, Guitar, Mic, MicVocal, Music2, Wallet, CalendarClock, ScrollText } from "lucide-react";
+import { Lock, LockOpen, MapPinned, BedDouble, Bus, Compass, CircleCheck, ShoppingBag, Check, Award, X, Link2, Clapperboard, Camera, Drum, Guitar, Mic, MicVocal, Music2, Wallet, CalendarClock, ScrollText, PanelsTopLeft, Palette, FileCheck2, MessagesSquare } from "lucide-react";
 import landscapeUrl from "@/assets/tour-travel-landscape.webp";
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel";
@@ -90,6 +90,18 @@ function PlanView({ plan }: { plan: TravelPlan }) {
         <Info icon={Compass} title="Aktivitas tambahan" text={plan.extraActivities.join(" · ")} />
         <Info icon={ShoppingBag} title="Oleh-oleh" text={plan.souvenir} />
       </div>
+      {plan.agendaOptions?.length ? <div className="mt-10" data-no-deer>
+        <h4 className="tp-title text-xl sm:text-2xl">Agenda lain untuk momen yang lebih berarti</h4>
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground">Pilihan tambahan, bukan seluruhnya masuk rundown atau harga paket. Bisa menggantikan atau melengkapi kegiatan setelah durasi, vendor, dan anggarannya disepakati.</p>
+        <div className="tp-grid mt-6 md:grid-cols-2">{plan.agendaOptions.map(a => { const Icon = AGENDA_ICONS[a.id] ?? Compass; return <article key={a.id} className="tp-cell flex flex-col">
+          <div className="flex items-center gap-3"><span className="tp-icon grid size-10 shrink-0 place-items-center rounded-full"><Icon className="size-[18px]" strokeWidth={1.5} /></span><p className="tp-meta">{a.timing}</p></div>
+          <h5 className="mt-4 text-lg font-semibold">{a.name}</h5>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">{a.description}</p>
+          <p className="mt-5 border-t border-border pt-4 text-xs leading-6 text-muted-foreground"><span className="font-semibold text-foreground">Perlu disepakati: </span>{a.requirements}</p>
+          {!a.includedByDefault ? <p className="mt-auto pt-3 text-xs font-medium text-primary">Opsional · biaya mengikuti lingkup kegiatan</p> : null}
+        </article>; })}</div>
+        <p className="mt-4 text-xs leading-6 text-muted-foreground">Fun games & team building sudah termasuk Paket Premium sesuai rincian paket. Agenda di atas tidak otomatis termasuk; penambahan fasilitator, perlengkapan, atau hadiah dikonfirmasi terpisah.</p>
+      </div> : null}
     </section>
 
     <section className="tp-section" aria-labelledby="travel-pricelist" data-no-deer>
@@ -119,6 +131,17 @@ function PlanView({ plan }: { plan: TravelPlan }) {
     <section className="tp-section">
       <SectionHead no={plan.payment ? "05" : "04"} eyebrow="Keunggulan" title="Kenapa bersama Nempo" />
       <ul className="tp-grid mt-8 sm:grid-cols-2">{plan.advantages.map((a, i) => <li key={a} className="tp-cell sm:last:odd:col-span-2 grid grid-cols-[2rem_minmax(0,1fr)] text-sm leading-6"><span className="tp-meta pt-0.5">{String(i + 1).padStart(2, "0")}</span><span>{a}</span></li>)}</ul>
+
+      {plan.creativeBenefits?.length ? <div className="mt-10" data-no-deer>
+        <h4 className="tp-title text-xl sm:text-2xl">Lebih dari perjalanan, pengalaman khas NEMPO</h4>
+        <p className="mt-3 max-w-2xl text-sm leading-7 text-muted-foreground">Dukungan kreatif yang bisa disesuaikan untuk acara Anda. Lingkup layanan dan biaya disepakati bersama—terpisah dari dua bonus dokumentasi di bawah.</p>
+        <div className="tp-grid mt-6 lg:grid-cols-3">{plan.creativeBenefits.map(b => { const Icon = BENEFIT_ICONS[b.id] ?? CircleCheck; return <article key={b.id} className="tp-cell flex flex-col">
+          <span className="tp-icon grid size-10 place-items-center rounded-full"><Icon className="size-[18px]" strokeWidth={1.5} /></span>
+          <h5 className="mt-4 text-lg font-semibold">{b.title}</h5>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">{b.description}</p>
+          <p className="mt-5 border-t border-border pt-4 text-xs leading-6 text-muted-foreground">{b.detail}</p>
+        </article>; })}</div>
+      </div> : null}
 
       {plan.bonus?.length ? <div className="tp-dark mt-10 rounded-2xl p-6 sm:p-10" data-no-deer>
         <p className="tp-hero-eyebrow">Bonus dari Nempo</p>
@@ -295,6 +318,8 @@ function PayCard({ icon: Icon, title, text }: { icon: typeof Bus; title: string;
 }
 
 const BONUS_ICONS: Record<string, typeof Bus> = { "dokumentasi-digital": Link2, "live-report": Clapperboard };
+const BENEFIT_ICONS: Record<string, typeof Bus> = { "website-acara": PanelsTopLeft, "konsep-perusahaan": Palette, "rekap-acara": FileCheck2 };
+const AGENDA_ICONS: Record<string, typeof Bus> = { "awarding": Award, "talent-show": MicVocal, "workshop-budaya": Palette, "refleksi-tim": MessagesSquare };
 const ENTERTAINMENT_ICONS: Record<string, typeof Bus> = { "bajidoran": Drum, "akustik": Guitar, "full-band": Music2, "dangdut": MicVocal };
 
 function Info({ icon: Icon, title, text }: { icon: typeof Bus; title: string; text: string }) {

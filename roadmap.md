@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Tambahkan tiga benefit kreatif NEMPO dan empat agenda pilihan di halaman klien; terpisah dari bonus gratis, harga paket tetap, 21 tes lulus, diperiksa dengan kode akses di HP 488px dan komputer 1280px.
+
 - [x] Percantik halaman utama Tour and Travel dengan gaya web kreatif NEMPO; foto, bonus, pilihan trip, FAQ dan rincian WhatsApp diperiksa di HP 360/491px dan komputer 1280px.
 - [x] Samakan tinggi kartu paket klien Tour and Travel mengikuti kartu terpanjang tanpa memotong isi; tinggi sama saat tertutup maupun rincian terbuka di 360/491/1280px, 19 tes lulus.
 

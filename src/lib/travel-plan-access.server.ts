@@ -73,6 +73,29 @@ const elnusa: TravelPlan = {
       detail: "Jumlah laporan dan waktu terbitnya dikonfirmasi bersama tim sebelum hari-H.",
     },
   ],
+  creativeBenefits: [
+    {
+      id: "website-acara", title: "Satu website, seluruh kebutuhan tim",
+      description: "Agenda, titik kumpul, pembagian kelompok, kontak panitia, dan dokumentasi bisa dirangkum dalam satu tautan khusus acara.",
+      detail: "Isi dan masa akses disepakati bersama. Rundown resmi dan kontak lapangan tetap diterbitkan setelah DP diterima; data pribadi tidak ditampilkan tanpa persetujuan.",
+    },
+    {
+      id: "konsep-perusahaan", title: "Konsep yang punya karakter perusahaan",
+      description: "Tema, arah desain visual, dan ide games dirancang mengikuti budaya perusahaan serta tujuan pertemuan—bukan sekadar mengganti nama di paket yang sama.",
+      detail: "Kebutuhan desain, jumlah revisi, produksi dekorasi, dan pelaksanaan games dikonfirmasi dalam lingkup paket yang disepakati.",
+    },
+    {
+      id: "rekap-acara", title: "Cerita acara untuk laporan internal",
+      description: "Rangkuman kegiatan dan pilihan momen terbaik dirapikan untuk membantu panitia menyusun laporan serta membagikan cerita kepada seluruh tim.",
+      detail: "Format rekap, bahan dokumentasi, dan jadwal penyerahan disepakati sebelum acara; bukan laporan audit atau evaluasi karyawan.",
+    },
+  ],
+  agendaOptions: [
+    { id: "awarding", name: "Apresiasi & awarding karyawan", description: "Momen penghargaan untuk pencapaian tim, kontribusi individu, dan kolaborasi antar divisi.", timing: "Saat gala dinner", requirements: "Kategori dan penerima dari perusahaan; trofi, sertifikat, hadiah, serta kebutuhan panggung dihitung sesuai pilihan.", includedByDefault: false },
+    { id: "talent-show", name: "Talent show antar divisi", description: "Panggung milik tim sendiri: musik, tari, atau penampilan kreatif yang membuat malam kebersamaan lebih personal.", timing: "Sela hiburan gala dinner", requirements: "Jumlah penampil, durasi, latihan, alat musik, dan kebutuhan teknis disepakati terlebih dahulu.", includedByDefault: false },
+    { id: "workshop-budaya", name: "Workshop budaya Garut", description: "Pengalaman lokal bersama pelaku budaya, seperti pengenalan angklung atau praktik membatik sesuai ketersediaan mitra.", timing: "Sesi siang / pengganti aktivitas", requirements: "Fasilitator, bahan praktik, lokasi, kapasitas peserta, dan biaya dikonfirmasi dengan mitra lokal.", includedByDefault: false },
+    { id: "refleksi-tim", name: "Refleksi & komitmen tim", description: "Sesi berbagi pengalaman, menyampaikan apresiasi, dan menyepakati langkah bersama setelah Raker.", timing: "Penutup Raker", requirements: "Tujuan sesi, moderator / fasilitator, ruang, dan perlengkapan disesuaikan dengan kebutuhan perusahaan.", includedByDefault: false },
+  ],
   entertainment: [
     { id: "bajidoran", name: "Bajidoran + penari", description: "Perkusi Sunda yang hidup, ditemani penari. Paling khas Garut dan paling ramai saat tamu ikut bergoyang." },
     { id: "akustik", name: "Akustik", description: "Gitar dan vokal dengan volume santai. Nyaman untuk makan malam, sambutan, dan obrolan yang tetap jalan." },

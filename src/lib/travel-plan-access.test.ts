@@ -1,7 +1,28 @@
 import { describe, expect, it } from "vitest";
 import { findTravelPlan } from "./travel-plan-access.server";
+import { packageTotal } from "./travel-plan-cost";
 
 const plan = findTravelPlan("171819");
+
+describe("optional client agendas", () => {
+  for (const id of ["awarding", "talent-show", "workshop-budaya", "refleksi-tim"]) {
+    it(`${id} is optional, not a default package inclusion`, () => {
+      const agenda = plan?.agendaOptions?.find(option => option.id === id);
+      expect(agenda?.includedByDefault).toBe(false);
+    });
+  }
+  it("creative support stays separate from the two documentation bonuses", () => {
+    expect(plan?.creativeBenefits?.map(benefit => benefit.id)).toEqual(["website-acara", "konsep-perusahaan", "rekap-acara"]);
+    expect(plan?.bonus?.map(bonus => bonus.id)).toEqual(["dokumentasi-digital", "live-report"]);
+  });
+  it("agenda suggestions do not add costs to existing packages", () => {
+    if (!plan) throw new Error("Expected client plan");
+    const withoutOptions = { ...plan, agendaOptions: [], creativeBenefits: [] };
+    for (const pkg of plan.packages) {
+      expect(packageTotal(plan, pkg).total).toBe(packageTotal(withoutOptions, pkg).total);
+    }
+  });
+});
 
 describe("client travel plan documentation bonus", () => {
   it("offers the digital documentation link bonus", () => {
