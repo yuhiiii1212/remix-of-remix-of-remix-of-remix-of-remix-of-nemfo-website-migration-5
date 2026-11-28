@@ -196,3 +196,5 @@
   .travel-inspiration { transition: none; }
   .travel-inspiration:hover { transform: none; }
 }
+.travel-public-bonus h2, .travel-public-bonus h3 { color: var(--travel-on-photo); }
+.travel-public-bonus .text-brand { color: var(--travel-gold); }
