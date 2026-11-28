@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { kpiProgress, payrollNet, teamCurrency, teamDate, TEAM_STATUS_LABELS, validateTeamFile } from '@/lib/team-workspace';
+import TeamTravelCalculator from './team-travel-calculator';
 
 type Row = Record<string, any>;
 type Field = { key: string; label: string; type?: 'text' | 'textarea' | 'date' | 'datetime' | 'month' | 'number' | 'person' | 'file'; options?: string[]; required?: boolean };
@@ -50,14 +51,15 @@ function useRows(table: string, order: string) {
 
 export default function TeamWorkspaceView() {
   const [active, setActive] = useState('tasks');
-  const section = SECTIONS.find(s => s.id === active)!;
+  const section = SECTIONS.find(s => s.id === active);
   const people = useRows('team_people', 'name');
   const name = (id?: string) => people.data?.find(p => p.id === id)?.name ?? (id ? 'Anggota' : 'Semua tim');
   return <div className="mt-2">
     <nav className="-mx-1 flex gap-1 overflow-x-auto pb-2" aria-label="Bagian ruang kerja">
       {SECTIONS.map(s => <Button key={s.id} size="sm" variant={s.id === active ? 'default' : 'ghost'} onClick={() => setActive(s.id)} className="shrink-0">{s.label}</Button>)}
+      <Button size="sm" variant={active === 'travel' ? 'default' : 'ghost'} onClick={() => setActive('travel')} className="shrink-0">Tour & Travel</Button>
     </nav>
-    <SectionView key={section.id} section={section} people={people.data ?? []} name={name} />
+    {active === 'travel' ? <TeamTravelCalculator /> : section ? <SectionView key={section.id} section={section} people={people.data ?? []} name={name} /> : null}
   </div>;
 }
 

@@ -50,6 +50,14 @@ void _allTablesCovered;
 
 export type BackupTable = (typeof BACKUP_TABLES)[number];
 
+/** Parent records are restored before their dependent records. */
+export const RESTORE_TABLES: BackupTable[] = [
+  "events",
+  "team_people",
+  "kuliner",
+  ...BACKUP_TABLES.filter((table) => table !== "events" && table !== "team_people" && table !== "kuliner"),
+];
+
 export const BACKUP_FORMAT = "nempo-backup";
 export const BACKUP_VERSION = 1;
 export const BACKUP_PAGE_SIZE = 1000;
@@ -78,7 +86,7 @@ export type BackupFile = {
 
 /** Order column for stable pagination. */
 export function orderColumn(table: BackupTable): string {
-  return table === "site_settings" ? "key" : "id";
+  return table === "site_settings" || table === "page_content" ? "key" : "id";
 }
 
 /** Reads every page until a short page is returned, so no table is cut off at the page limit. */
@@ -128,6 +136,33 @@ export function buildBackupFile(
     data,
     ...(designFiles ? { design: { files: designFiles } } : {}),
   };
+}
+
+/** Validates the portable backup format and returns only known content-table rows. */
+export function parseBackupData(value: unknown): Record<BackupTable, Record<string, unknown>[]> {
+  if (!value || typeof value !== "object") throw new Error("File backup tidak dikenali.");
+  const candidate = value as { format?: unknown; version?: unknown; data?: unknown };
+  if (candidate.format !== BACKUP_FORMAT || candidate.version !== BACKUP_VERSION) {
+    throw new Error("Format atau versi backup tidak cocok. Gunakan file yang diunduh dari admin Nempo.");
+  }
+  if (!candidate.data || typeof candidate.data !== "object" || Array.isArray(candidate.data)) {
+    throw new Error("Isi data backup tidak ditemukan.");
+  }
+  const source = candidate.data as Record<string, unknown>;
+  const data = {} as Record<BackupTable, Record<string, unknown>[]>;
+  for (const table of BACKUP_TABLES) {
+    const rows = source[table];
+    if (rows === undefined) { data[table] = []; continue; }
+    if (!Array.isArray(rows) || rows.some((row) => !row || typeof row !== "object" || Array.isArray(row))) {
+      throw new Error(`Data ${table} tidak valid.`);
+    }
+    data[table] = rows as Record<string, unknown>[];
+  }
+  return data;
+}
+
+export function countBackupRows(data: Record<BackupTable, Record<string, unknown>[]>): number {
+  return BACKUP_TABLES.reduce((sum, table) => sum + data[table].length, 0);
 }
 
 export function backupFileName(date: Date = new Date()): string {

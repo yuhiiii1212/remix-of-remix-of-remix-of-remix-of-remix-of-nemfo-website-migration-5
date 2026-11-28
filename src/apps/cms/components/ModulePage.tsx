@@ -2,8 +2,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AlertCircle, Archive, Check, DatabaseBackup, LoaderCircle, Pencil, Plus, RefreshCw, ScanLine, Search, Trash2, X } from 'lucide-react';
 import { ApiError, apiOrigin, asRows, getStoredToken, request, resourceApi, type Entity } from '@/apps/cms/lib/api';
 import { modules } from '@/apps/cms/lib/modules';
-import { tableFor } from '@/apps/cms/lib/api';
 import { supabase } from '@/integrations/supabase/client';
+import { BACKUP_TABLES, RESTORE_TABLES, backupFileName, buildBackupFile, countBackupRows, fetchAllRows, orderColumn, parseBackupData, type BackupTable, type BackupTableResult } from '@/lib/backup';
 
 type Props={slug:string};
 function titleCase(value:string){return value.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase());}
@@ -133,8 +133,47 @@ function TicketScanner({spec}:{spec:typeof modules[string]}) {
 }
 function Backup({spec}:{spec:typeof modules[string]}) {
   const [busy,setBusy]=useState(false);const [status,setStatus]=useState('');
-  async function exportData(){setBusy(true);setStatus('');try{const out:Record<string,unknown>={};for(const t of [...new Set(Object.values(tableFor)),'site_settings'] as const){const {data,error}=await supabase.from(t as never).select('*');if(error)throw new ApiError(error.message);out[t]=data;}const blob=new Blob([JSON.stringify({exported_at:new Date().toISOString(),tables:out},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`nempo-cms-backup-${new Date().toISOString().slice(0,10)}.json`;a.click();setStatus('Backup berhasil diunduh.');}catch(e){setStatus(e instanceof Error?e.message:'Ekspor gagal.');}finally{setBusy(false);}}
-  async function restore(file?:File){if(!file)return;setStatus('Pemulihan dari file belum tersedia; hubungi pengembang untuk impor data.');}
-  return <div className="fade-up"><PageHeader spec={spec}/><section className="mt-6 grid gap-4 md:grid-cols-2"><div className="rounded-2xl border border-[#e5dacb] bg-[#fffdf9] p-6"><div className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-[#efe5d7] text-[#805538]"><DatabaseBackup size={20}/></div><h2 className="font-bold text-[#403125]">Ekspor backup</h2><p className="mt-1 text-xs leading-5 text-[#84776a]">Unduh salinan JSON melalui endpoint backup layanan yang terhubung.</p><button onClick={()=>void exportData()} disabled={busy} className="mt-5 rounded-lg bg-[#805538] px-4 py-2.5 text-xs font-bold text-white disabled:opacity-60">{busy?'Memproses…':'Unduh backup'}</button></div><div className="rounded-2xl border border-[#e5dacb] bg-[#fffdf9] p-6"><div className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-[#f2ebdf] text-[#805538]"><Archive size={20}/></div><h2 className="font-bold text-[#403125]">Pulihkan backup</h2><p className="mt-1 text-xs leading-5 text-[#84776a]">Pilih file backup JSON yang telah diekspor dari CMS ini.</p><label className="mt-5 inline-flex cursor-pointer rounded-lg border border-[#d9c8b1] px-4 py-2.5 text-xs font-bold text-[#72573d] hover:bg-[#f8f2e9]">Pilih file<input type="file" accept=".json,application/json" className="hidden" disabled={busy} onChange={e=>{void restore(e.target.files?.[0]);e.currentTarget.value='';}}/></label></div>{status&&<p className="md:col-span-2 rounded-lg border border-[#e6dac8] bg-[#f8f2e9] px-4 py-3 text-xs text-[#755a3d]">{status}</p>}</section></div>;
+  async function exportData(){
+    setBusy(true);setStatus('Menyiapkan backup lengkap…');
+    try{
+      const results={} as Record<BackupTable,BackupTableResult>;
+      for(const table of BACKUP_TABLES){
+        setStatus(`Membaca ${table}…`);
+        try{
+          const rows=await fetchAllRows(async(from,to)=>{
+            const {data,error}=await (supabase.from(table as any) as any).select('*').order(orderColumn(table)).range(from,to);
+            if(error)throw new Error(error.message);
+            return (data??[]) as Record<string,unknown>[];
+          });
+          results[table]={rows,expected:rows.length};
+        }catch(e){results[table]={rows:[],expected:null,error:e instanceof Error?e.message:'tidak terbaca'};}
+      }
+      const file=buildBackupFile(results);
+      if(!file.summary.complete)throw new Error(`Backup belum lengkap: ${file.summary.problems.join('; ')}`);
+      const blob=new Blob([JSON.stringify(file,null,2)],{type:'application/json'});
+      const href=URL.createObjectURL(blob);const a=document.createElement('a');a.href=href;a.download=backupFileName();a.click();URL.revokeObjectURL(href);
+      setStatus(`Backup lengkap berhasil diunduh: ${file.summary.totalRows.toLocaleString('id-ID')} baris dari ${file.summary.tables} kelompok data.`);
+    }catch(e){setStatus(e instanceof Error?e.message:'Ekspor gagal.');}finally{setBusy(false);}
+  }
+  async function restore(file?:File){
+    if(!file)return;setBusy(true);setStatus('Membaca file backup…');
+    try{
+      const data=parseBackupData(JSON.parse(await file.text()));const total=countBackupRows(data);
+      if(!window.confirm(`Pulihkan ${total.toLocaleString('id-ID')} baris? Data dengan ID yang sama akan diperbarui; data lain tidak dihapus.`)){setStatus('Pemulihan dibatalkan.');return;}
+      let restored=0;
+      for(const table of RESTORE_TABLES){
+        const rows=data[table];if(!rows.length)continue;
+        setStatus(`Memulihkan ${table}… ${restored.toLocaleString('id-ID')}/${total.toLocaleString('id-ID')} baris`);
+        for(let from=0;from<rows.length;from+=200){
+          const chunk=rows.slice(from,from+200);
+          const {error}=await (supabase.from(table as any) as any).upsert(chunk,{onConflict:orderColumn(table)});
+          if(error)throw new Error(`${table}: ${error.message}`);
+          restored+=chunk.length;
+        }
+      }
+      setStatus(`Pemulihan selesai: ${restored.toLocaleString('id-ID')} baris ditambahkan atau diperbarui. Muat ulang halaman situs untuk memeriksa hasilnya.`);
+    }catch(e){setStatus(`Pemulihan berhenti: ${e instanceof Error?e.message:'file tidak bisa dibaca'}. Data pada tahap sebelumnya mungkin sudah masuk.`);}finally{setBusy(false);}
+  }
+  return <div className="fade-up"><PageHeader spec={spec}/><section className="mt-6 grid gap-4 md:grid-cols-2"><div className="rounded-2xl border border-[#e5dacb] bg-[#fffdf9] p-6"><div className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-[#efe5d7] text-[#805538]"><DatabaseBackup size={20}/></div><h2 className="font-bold text-[#403125]">Ekspor backup lengkap</h2><p className="mt-1 text-xs leading-5 text-[#84776a]">Unduh 34 kelompok data: konten situs, formulir masuk, portofolio, dan catatan ruang kerja tim. Semua baris dibaca sampai habis.</p><button onClick={()=>void exportData()} disabled={busy} className="mt-5 rounded-lg bg-[#805538] px-4 py-2.5 text-xs font-bold text-white disabled:opacity-60">{busy?'Memproses…':'Unduh backup lengkap'}</button></div><div className="rounded-2xl border border-[#e5dacb] bg-[#fffdf9] p-6"><div className="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-[#f2ebdf] text-[#805538]"><Archive size={20}/></div><h2 className="font-bold text-[#403125]">Pulihkan backup</h2><p className="mt-1 text-xs leading-5 text-[#84776a]">Pilih file JSON dari admin Nempo. Data ditambahkan atau diperbarui tanpa menghapus data lain.</p><label className={`mt-5 inline-flex cursor-pointer rounded-lg border border-[#d9c8b1] px-4 py-2.5 text-xs font-bold text-[#72573d] hover:bg-[#f8f2e9] ${busy?'pointer-events-none opacity-60':''}`}>Pilih file<input type="file" accept=".json,application/json" className="hidden" disabled={busy} onChange={e=>{void restore(e.target.files?.[0]);e.currentTarget.value='';}}/></label></div><div className="rounded-xl border border-[#e6dac8] bg-[#f8f2e9] px-4 py-3 text-xs leading-5 text-[#755a3d] md:col-span-2">Akun login dan kata sandi tidak pernah diekspor. File fisik foto, musik, dan dokumen juga perlu dipindahkan terpisah; backup ini memulihkan catatan datanya.</div>{status&&<p role="status" className="md:col-span-2 rounded-lg border border-[#e6dac8] bg-[#f8f2e9] px-4 py-3 text-xs leading-5 text-[#755a3d]">{status}</p>}</section></div>;
 }
 function PageHeader({spec}:{spec:typeof modules[string]}){return <header><div className="mb-2 flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.18em] text-[#9a7653]">Ruang kerja <span className="h-px w-5 bg-[#c9b69e]"/>Operasional</div><h1 className="text-[30px] font-bold tracking-[-.04em] text-[#35291f]">{spec.title}</h1><p className="mt-1 text-sm text-[#84776a]">{spec.description}</p></header>}

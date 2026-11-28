@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BACKUP_TABLES, backupFileName, buildBackupFile, fetchAllRows, type BackupTable, type BackupTableResult } from "./backup";
+import { BACKUP_TABLES, RESTORE_TABLES, backupFileName, buildBackupFile, countBackupRows, fetchAllRows, orderColumn, parseBackupData, type BackupTable, type BackupTableResult } from "./backup";
 
 const empty = () =>
   Object.fromEntries(BACKUP_TABLES.map((t) => [t, { rows: [], expected: 0 }])) as unknown as Record<BackupTable, BackupTableResult>;
@@ -48,5 +48,22 @@ describe("backup", () => {
 
   it("names the file with date and time", () => {
     expect(backupFileName(new Date(2026, 9, 31, 20, 5))).toBe("nempo-organizer-backup-2026-10-31-2005.json");
+  });
+
+  it("uses key-based tables correctly and restores parent records first", () => {
+    expect(orderColumn("page_content")).toBe("key");
+    expect(orderColumn("site_settings")).toBe("key");
+    expect(RESTORE_TABLES.indexOf("events")).toBeLessThan(RESTORE_TABLES.indexOf("event_tickets"));
+    expect(RESTORE_TABLES.indexOf("team_people")).toBeLessThan(RESTORE_TABLES.indexOf("team_tasks"));
+    expect(new Set(RESTORE_TABLES)).toEqual(new Set(BACKUP_TABLES));
+  });
+
+  it("accepts only the portable Nempo backup and counts known rows", () => {
+    const file = buildBackupFile(empty());
+    file.data.events = [{ id: 1, title: "Acara" }];
+    const parsed = parseBackupData(JSON.parse(JSON.stringify(file)));
+    expect(parsed.events).toEqual([{ id: 1, title: "Acara" }]);
+    expect(countBackupRows(parsed)).toBe(1);
+    expect(() => parseBackupData({ format: "lain", version: 1, data: {} })).toThrow("Format atau versi backup tidak cocok");
   });
 });
