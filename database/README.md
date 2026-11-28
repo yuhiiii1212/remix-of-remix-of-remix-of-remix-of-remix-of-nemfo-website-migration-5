@@ -52,7 +52,15 @@ The repository is connected from the Lovable side, not from here:
 ## Restore after remix
 
 A remix copies the code and the schema but starts with an empty database and no
-accounts. To bring the site's content and logins back, in this order:
+accounts. The project now carries `drizzle/migrations/0001_seed_builtin_site_content.sql`,
+which inserts the built-in public content (11 banners, 7 partners, 12 portfolio
+events, MusiComedy Night, Tour and Travel text, the admin allowlist entry, and the
+media archive record) without overwriting existing admin edits. The manual restore
+below remains the fallback for a remix that copies the schema without running the
+content seed. New accounts, form submissions, and admin-uploaded files are not
+carried by a remix; restore those from a backup.
+
+To bring the site's content and logins back, in this order:
 
 1. **Accounts** — create them through the auth API (never by inserting rows into
    `auth.users` directly; manual rows do not produce a working login):

@@ -261,6 +261,8 @@
 - [x] Remix: basis data dipulihkan dari database/restore-after-remix.sql + media_archive dari src/data/media-archive.json (banners 11, partners 7, portfolio_events 11, events 1, page_content 1, admin_allowlist 1, media_archive 1)
 - [x] Tour and Travel: semua foto diperkecil & dikompres — 10 file 1.484 KB → 673 KB (55% lebih ringan); 14 gambar termuat, tanpa overflow, harga tetap di atas nama rute
 
-- [ ] Hapus kata "ilustrasi" dari halaman Tour and Travel
-- [ ] Masukkan event dari Instagram https://www.instagram.com/p/DgNK4o4sRLW/ ke daftar event yang sudah beres
-- [ ] Ikat semua data (admin + halaman depan) ke website supaya tidak hilang saat pindah akun/remix
+- [x] Hapus kata "ilustrasi" dari halaman Tour and Travel — kode, isi CMS, dan benih pemulihan memakai catatan foto tanpa kata tersebut
+- [x] Masukkan event Bajidoran DJ dari Instagram https://www.instagram.com/p/DgNK4o4sRLW/ ke daftar event yang sudah beres — 27 November 2026, Good Story Cafe, poster penuh + thumbnail tersimpan di proyek, 23 tes lulus
+- [x] Ikat data bawaan admin + halaman depan ke proyek: migrasi `0001_seed_builtin_site_content` memulihkan 11 banner, 7 mitra, 12 portofolio, MusiComedy Night, isi Tour and Travel, allowlist admin, dan arsip media tanpa menimpa perubahan admin
+- [ ] Akun, formulir baru, dan berkas unggahan admin tetap tidak ikut otomatis saat remix — perlu pulihkan dari backup karena remix membuat backend baru
+- [x] Remix 28 November 2026: basis data kosong dipulihkan; aturan admin otomatis aktif, 11 banner, 7 mitra, 12 portofolio, 1 event, 1 isi halaman, 1 allowlist, dan 1 arsip media

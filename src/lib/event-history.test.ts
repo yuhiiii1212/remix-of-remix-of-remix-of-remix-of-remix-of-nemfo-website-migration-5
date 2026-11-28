@@ -31,4 +31,15 @@ describe("riwayat event", () => {
     expect(merged[0]?.title).toBe("MusiComedy Night");
     expect(merged.at(-1)?.title).toBe("Secangkir Kopi dengan Alunan Musik Tradisi di Akhir Tahun");
   });
+
+  it("memasukkan Bajidoran DJ 27 November sebagai acara terbaru yang sudah beres", () => {
+    const merged = mergeEventHistory([], portfolioToHistory(eventPortfolioItems, "2026-11-28"));
+    expect(merged).toHaveLength(12);
+    expect(merged[0]).toMatchObject({
+      title: "Bajidoran DJ",
+      date: "2026-11-27",
+      location: "Good Story Cafe",
+      externalUrl: "https://www.instagram.com/p/DgNK4o4sRLW/",
+    });
+  });
 });

@@ -8,6 +8,7 @@ import riuhRonaPosterImage from "@/assets/event-riuh-rona-poster.jpg";
 import secangkirKopiPosterImage from "@/assets/event-secangkir-kopi-poster.jpg";
 import temuTarungPosterImage from "@/assets/temu-tarung-instagram.webp";
 import bajidoranDjPosterImage from "@/assets/event-bajidoran-dj-poster.jpg";
+import bajidoranDj27NovemberPosterImage from "@/assets/event-bajidoran-dj-27-november-poster.jpg";
 import universityCoffeeNightPosterImage from "@/assets/event-university-coffee-night-poster.jpg";
 
 import secangkirKopiThumb from "@/assets/home-thumbs/event-secangkir-kopi-poster.webp";
@@ -21,6 +22,7 @@ import riuhRonaThumb from "@/assets/home-thumbs/event-riuh-rona-poster.webp";
 import ggsBeautyOpeningThumb from "@/assets/home-thumbs/event-ggs-beauty-opening.webp";
 import musicomedyNightThumb from "@/assets/home-thumbs/event-musicomedy-night-poster.webp";
 import bajidoranDjThumb from "@/assets/home-thumbs/event-bajidoran-dj-poster.webp";
+import bajidoranDj27NovemberThumb from "@/assets/home-thumbs/event-bajidoran-dj-27-november-poster.webp";
 
 export interface EventPortfolioItem {
   id: string;
@@ -169,6 +171,18 @@ export const eventPortfolioItems: EventPortfolioItem[] = [
     category: "Musik",
     thumb: bajidoranDjThumb,
     link: "https://www.instagram.com/p/DfzcOY0B5Wq/",
+  },
+  {
+    id: "bajidoran-dj-27-november-2026",
+    name: "Bajidoran DJ",
+    image: bajidoranDj27NovemberPosterImage,
+    location: "Good Story Cafe",
+    date: "27 November 2026",
+    badge: "Jaipong × DJ",
+    startDate: "2026-11-27",
+    category: "Musik",
+    thumb: bajidoranDj27NovemberThumb,
+    link: "https://www.instagram.com/p/DgNK4o4sRLW/",
   },
 ];
 
