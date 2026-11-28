@@ -1,0 +1,119 @@
+[
+  {
+    "pointer": "src/assets/home-thumbs/temu-tarung-instagram.webp.asset.json",
+    "filename": "temu-tarung-instagram-thumb.webp",
+    "source_url": "/__l5e/assets-v1/d8096191-c965-4433-bdb8-6423401fbaac/temu-tarung-instagram.webp",
+    "url": "/__l5e/assets-v1/d8096191-c965-4433-bdb8-6423401fbaac/temu-tarung-instagram.webp",
+    "size": 50130,
+    "content_type": "image/webp",
+    "sha256": "9a07bd30fb228f27809795f101a84ee5dce19e05e38845c25fd73d1283f5c686"
+  },
+  {
+    "pointer": "src/assets/kalamuda-kegiatan-basecamp.jpg.asset.json",
+    "filename": "kalamuda-kegiatan-basecamp.jpg",
+    "source_url": "/__l5e/assets-v1/aeca5bde-113c-496b-8652-cf885ddef15a/kalamuda-kegiatan-basecamp.jpg",
+    "url": "/__l5e/assets-v1/aeca5bde-113c-496b-8652-cf885ddef15a/kalamuda-kegiatan-basecamp.jpg",
+    "size": 213889,
+    "content_type": "image/jpeg",
+    "sha256": "864dfc215a7efefc9bd6c7f36fd46cc9873c6cdf54c477eb51bf4fbd39093c51"
+  },
+  {
+    "pointer": "src/assets/kalamuda-kegiatan-good-story-cafe.jpg.asset.json",
+    "filename": "kalamuda-kegiatan-good-story-cafe.jpg",
+    "source_url": "/__l5e/assets-v1/cf309ec5-4ef8-4e5d-9187-4eb87dc0a73b/kalamuda-kegiatan-good-story-cafe.jpg",
+    "url": "/__l5e/assets-v1/cf309ec5-4ef8-4e5d-9187-4eb87dc0a73b/kalamuda-kegiatan-good-story-cafe.jpg",
+    "size": 244532,
+    "content_type": "image/jpeg",
+    "sha256": "58aa35194db77bf081e2ab75a3e1ed537e5c5e662736ae391984db73dbb9a0ce"
+  },
+  {
+    "pointer": "src/assets/kalamuda-kegiatan-hunting-foto.jpg.asset.json",
+    "filename": "kalamuda-kegiatan-hunting-foto.jpg",
+    "source_url": "/__l5e/assets-v1/970931b2-8326-4795-a208-32dc360e26e2/kalamuda-kegiatan-hunting-foto.jpg",
+    "url": "/__l5e/assets-v1/970931b2-8326-4795-a208-32dc360e26e2/kalamuda-kegiatan-hunting-foto.jpg",
+    "size": 204257,
+    "content_type": "image/jpeg",
+    "sha256": "634257e01e701273cadc74b96128f4d1a696b37d9e807c07a579da518d7bc66d"
+  },
+  {
+    "pointer": "src/assets/kalamuda-kegiatan-nongkrong-outdoor.jpg.asset.json",
+    "filename": "kalamuda-kegiatan-nongkrong-outdoor.jpg",
+    "source_url": "/__l5e/assets-v1/dd046ff8-3d8a-42f5-9a2d-46da861bbd5c/kalamuda-kegiatan-nongkrong-outdoor.jpg",
+    "url": "/__l5e/assets-v1/dd046ff8-3d8a-42f5-9a2d-46da861bbd5c/kalamuda-kegiatan-nongkrong-outdoor.jpg",
+    "size": 229287,
+    "content_type": "image/jpeg",
+    "sha256": "94595001d7e8adef3ea24e0e3836ba5baa0d281aba29bd2adfabe3f91a2c751c"
+  },
+  {
+    "pointer": "src/assets/lomba/jaipong-keser-bojong.mp3.asset.json",
+    "filename": "jaipong-keser-bojong.mp3",
+    "source_url": "/__l5e/assets-v1/9643930c-6a89-4114-8262-9d6b672d1a84/jaipong-keser-bojong.mp3",
+    "url": "/__l5e/assets-v1/9643930c-6a89-4114-8262-9d6b672d1a84/jaipong-keser-bojong.mp3",
+    "size": 6833258,
+    "content_type": "audio/mpeg",
+    "sha256": "03b74884d72c34d2d076e9c473d988b4c60e06d521918a0a42698478ad7343f9"
+  },
+  {
+    "pointer": "src/assets/temu-tarung-instagram.webp.asset.json",
+    "filename": "temu-tarung-instagram.webp",
+    "source_url": "/__l5e/assets-v1/8a1ff304-6f56-41c9-bf1a-7dc3c573a353/temu-tarung-instagram.webp",
+    "url": "/__l5e/assets-v1/8a1ff304-6f56-41c9-bf1a-7dc3c573a353/temu-tarung-instagram.webp",
+    "size": 189904,
+    "content_type": "image/webp",
+    "sha256": "a70c5acf3a84786d52b8b660228714a205ffbb7867df90e81215dd7ad3ccb5dc"
+  },
+  {
+    "pointer": "src/assets/videos/kala-muda-welcome-hd.mp4.asset.json",
+    "filename": "kala-muda-welcome-hd.mp4",
+    "source_url": "/__l5e/assets-v1/c3113327-517f-45aa-81b7-8ec459f1edf7/kala-muda-welcome-hd.mp4",
+    "url": "/__l5e/assets-v1/c3113327-517f-45aa-81b7-8ec459f1edf7/kala-muda-welcome-hd.mp4",
+    "size": 2040582,
+    "content_type": "video/mp4",
+    "sha256": "6034886f332dad1c9d819c263fc059d667aaa07da29b06bca809bbdcc68e3681"
+  },
+  {
+    "pointer": "src/assets/videos/kala-muda-welcome-poster.webp.asset.json",
+    "filename": "kala-muda-welcome-poster.webp",
+    "source_url": "/__l5e/assets-v1/efe495e1-0e14-4edd-b0a6-edc5f7194a43/kala-muda-welcome-poster.webp",
+    "url": "/__l5e/assets-v1/efe495e1-0e14-4edd-b0a6-edc5f7194a43/kala-muda-welcome-poster.webp",
+    "size": 186860,
+    "content_type": "image/webp",
+    "sha256": "082465e2b20b961f856dc03f370bea0a66b9a97cac1622e0e559623861d72135"
+  },
+  {
+    "pointer": "src/assets/videos/nail-art-teteh-motor-poster.webp.asset.json",
+    "filename": "nail-art-teteh-motor-poster.webp",
+    "source_url": "/__l5e/assets-v1/831ab59d-2109-4a39-8a9b-33ad18c4e668/nail-art-teteh-motor-poster.webp",
+    "url": "/__l5e/assets-v1/831ab59d-2109-4a39-8a9b-33ad18c4e668/nail-art-teteh-motor-poster.webp",
+    "size": 95078,
+    "content_type": "image/webp",
+    "sha256": "e831d77a582d4527ca0dd236a2ff9230c409f71e59dcf967955138870abc9bc1"
+  },
+  {
+    "pointer": "src/assets/videos/nail-art-teteh-motor.mp4.asset.json",
+    "filename": "nail-art-teteh-motor.mp4",
+    "source_url": "/__l5e/assets-v1/03c1099a-ad39-442c-9788-ca6c4891978f/nail-art-teteh-motor.mp4",
+    "url": "/__l5e/assets-v1/03c1099a-ad39-442c-9788-ca6c4891978f/nail-art-teteh-motor.mp4",
+    "size": 1505939,
+    "content_type": "video/mp4",
+    "sha256": "cfa51d6a43b8e63799eb67b25580fcd10c9d5c8157d5734b49d4a4a825f785d7"
+  },
+  {
+    "pointer": "src/assets/videos/pasar-seni-coming-soon-poster.jpg.asset.json",
+    "filename": "pasar-seni-coming-soon-poster.jpg",
+    "source_url": "/__l5e/assets-v1/5fb5c3a7-bc89-426b-b0c9-92df19a8c062/pasar-seni-coming-soon-poster.jpg",
+    "url": "/__l5e/assets-v1/5fb5c3a7-bc89-426b-b0c9-92df19a8c062/pasar-seni-coming-soon-poster.jpg",
+    "size": 59516,
+    "content_type": "image/jpeg",
+    "sha256": "44d1be68c7906141a8d28e65141790e0d8083e0d80e1cdffe6af3dedd7c80bd0"
+  },
+  {
+    "pointer": "src/assets/videos/pasar-seni-coming-soon.mp4.asset.json",
+    "filename": "pasar-seni-coming-soon.mp4",
+    "source_url": "/__l5e/assets-v1/75903929-8867-4b31-9843-a015ed68a43c/pasar-seni-coming-soon.mp4",
+    "url": "/__l5e/assets-v1/75903929-8867-4b31-9843-a015ed68a43c/pasar-seni-coming-soon.mp4",
+    "size": 1552656,
+    "content_type": "video/mp4",
+    "sha256": "643ff74697c96321a01de0a19865cf6cc5c22f661e253cbcce9ac6fa36ded673"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "source": "github:dumi18181818/remix-of-remix-of-remix-of-nempo-website-migration-5",
+  "capabilities": [
+    {"capability": "code", "source": "TanStack Start app", "outcome": "migrate", "status": "verified", "next_action": ""},
+    {"capability": "schema", "source": "database/nempo-database.sql + lomba + tables rebuilt from generated types (profiles, team_*, page_content, portfolio_events)", "outcome": "migrate", "status": "verified", "next_action": ""},
+    {"capability": "records", "source": "bundled seed rows (banners, partners, portfolio_events, MusiComedy event, admin allowlist)", "outcome": "migrate", "status": "pending", "next_action": "import CSV exports of any data added in the old project after the dump"},
+    {"capability": "auth identities", "source": "old Lovable Cloud (dump reported 0 accounts)", "outcome": "migrate", "status": "pending", "next_action": "owner creates nempoadmin / nempoteam accounts; user export if others exist"},
+    {"capability": "authorization", "source": "user_roles + has_role + admin_allowlist trigger + team membership", "outcome": "migrate", "status": "verified", "next_action": ""},
+    {"capability": "storage buckets", "source": "yearbook-moments, lomba-pendaftaran, event-posters, team-documents", "outcome": "migrate", "status": "verified", "next_action": ""},
+    {"capability": "uploaded file bytes", "source": "old buckets", "outcome": "migrate", "status": "pending", "next_action": "re-upload existing files if any"},
+    {"capability": "media pointers", "source": "src/assets/*.asset.json from old project", "outcome": "migrate", "status": "verified", "next_action": "3 tour photos regenerated"},
+    {"capability": "public endpoints", "source": "src/routes/api/*", "outcome": "preserve", "status": "verified", "next_action": ""},
+    {"capability": "schedules", "source": "none", "outcome": "none", "status": "verified", "next_action": ""},
+    {"capability": "secrets", "source": "Cloud-managed only", "outcome": "none", "status": "verified", "next_action": ""},
+    {"capability": "cutover", "source": "old project / domain", "outcome": "pending", "status": "pending", "next_action": "publish and move domain when ready"}
+  ]
+}

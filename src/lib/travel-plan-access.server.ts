@@ -1,0 +1,76 @@
+/** Server-only: client travel plans and their access codes. Never import from browser code. */
+import { busesNeeded, type TravelPlan } from "./travel-plan-cost";
+
+const PAX = 150;
+const elnusa: TravelPlan = {
+  client: "Elnusa", title: "Rapat Kerja (Raker) Garut", dates: "17–19 Desember 2026", pax: PAX,
+  status: "Draf perencanaan · harga perkiraan, menunggu konfirmasi vendor",
+  itinerary: [
+    { day: "Kamis, 17 Des", items: ["17.00 berangkat dari Jakarta ke Garut", "Tiba & check-in Sabda Alam, istirahat"] },
+    { day: "Jumat, 18 Des", items: ["Sarapan di Sabda Alam", "Rafting", "Makan siang di restoran lokal Garut", "Malam: Gala Dinner di Sabda Alam (backdrop, MC, organ tunggal & penyanyi, photobooth)"] },
+    { day: "Sabtu, 19 Des", items: ["Sarapan & check-out Sabda Alam", "Offroad Curug Orok / Papandayan", "Belanja oleh-oleh Garut", "Kembali ke Jakarta"] },
+  ],
+  rooms: "Sabda Alam, 2 malam: 6 kamar single (1 orang/kamar) + 72 kamar sharing untuk 144 pax (2 orang/kamar) = 78 kamar",
+  extraActivities: ["Berendam air panas Cipanas (malam 17 Des, dekat hotel)", "Fun games / team building sebelum gala dinner", "Mampir Situ Bagendit atau Kampung Naga bila waktu cukup"],
+  souvenir: "Sentra oleh-oleh Garut: dodol, chocodot, kerupuk kulit, dan produk kulit Sukaregang dalam satu lokasi",
+  costs: [
+    { item: "Penginapan Sabda Alam", detail: "78 kamar × 2 malam, termasuk sarapan", qty: 156, unit: "kamar/malam", price: 1_100_000 },
+    { item: "Rafting", detail: "Paket rafting + makan & asuransi", qty: PAX, unit: "pax", price: 225_000 },
+    { item: "Makan siang restoran", detail: "18 Des", qty: PAX, unit: "pax", price: 85_000 },
+    { item: "Gala Dinner", detail: "Menu buffet di hotel", qty: PAX, unit: "pax", price: 225_000 },
+    { item: "Backdrop gala dinner", detail: "Desain + cetak + pasang", qty: 1, unit: "paket", price: 4_500_000 },
+    { item: "MC", detail: "Gala dinner", qty: 1, unit: "orang", price: 3_500_000 },
+    { item: "Organ tunggal & penyanyi", detail: "Termasuk sound system", qty: 1, unit: "paket", price: 7_500_000 },
+    { item: "Photobooth", detail: "Unlimited cetak, 3 jam", qty: 1, unit: "paket", price: 5_000_000 },
+    { item: "Offroad Curug Orok / Papandayan", detail: "Jeep isi 4 orang", qty: Math.ceil(PAX / 4), unit: "jeep", price: 1_200_000 },
+    { item: "Tour leader & crew Nempo", detail: "3 hari", qty: 1, unit: "paket", price: 6_000_000 },
+  ],
+  feePercent: 10,
+  buses: [
+    { id: "bus-biasa", name: "Bus pariwisata biasa", capacity: 59, buses: busesNeeded(PAX, 59), pricePerBusPerDay: 4_500_000, days: 3 },
+    { id: "bus-legrest", name: "Bus legrest", capacity: 40, buses: busesNeeded(PAX, 40), pricePerBusPerDay: 6_500_000, days: 3 },
+  ],
+  concepts: [
+    { name: "Sunda Heritage Night", mood: "Hangat · budaya lokal", description: "Gala dinner bernuansa Priangan: dekorasi bambu dan lampu temaram, sambutan angklung, dan penampilan jaipong sebelum organ tunggal.",
+      highlights: ["Welcome drink bandrek", "Tari jaipong pembuka", "Photobooth bingkai batik Garut"] },
+    { name: "Energize Together", mood: "Semangat · kebersamaan tim", description: "Raker bertema energi dan kolaborasi: backdrop tagline Raker, awarding karyawan, dan games antar divisi di sela hiburan.",
+      highlights: ["Awarding & doorprize", "Games antar divisi", "Photobooth GIF + cetak instan"] },
+    { name: "Garden Glow Dinner", mood: "Elegan · santai di alam", description: "Makan malam semi-outdoor di area taman Sabda Alam dengan string lights, live acoustic, lalu organ tunggal & penyanyi.",
+      highlights: ["Dekorasi lampu taman", "Live acoustic saat makan", "Photobooth 360°"] },
+  ],
+  packages: [
+    { id: "hemat", name: "Paket Hemat", tagline: "Semua kebutuhan inti Raker", busId: null, extras: [],
+      perks: ["Transport diatur sendiri oleh tim Elnusa", "Penginapan, rafting, offroad, gala dinner lengkap", "Tour leader Nempo selama 3 hari"] },
+    { id: "nyaman", name: "Paket Nyaman", tagline: "Paling banyak dipilih rombongan kantor", busId: "bus-biasa", recommended: true,
+      extras: [{ item: "Dokumentasi foto", detail: "1 fotografer, 3 hari", qty: 1, unit: "paket", price: 4_500_000 }],
+      perks: ["Termasuk 3 bus pariwisata (59 kursi)", "Dokumentasi foto seluruh kegiatan", "Snack & air mineral di perjalanan"] },
+    { id: "premium", name: "Paket Premium", tagline: "Perjalanan paling lega dan berkesan", busId: "bus-legrest",
+      extras: [
+        { item: "Dokumentasi foto & video", detail: "Fotografer + videografer, after-movie", qty: 1, unit: "paket", price: 9_000_000 },
+        { item: "Kaos / merchandise Raker", detail: "Sablon logo Elnusa", qty: PAX, unit: "pcs", price: 95_000 },
+        { item: "Fun games & team building", detail: "Fasilitator + hadiah", qty: 1, unit: "paket", price: 6_000_000 },
+      ],
+      perks: ["Bus legrest 40 kursi, lebih lega", "Foto + video after-movie Raker", "Kaos Raker & sesi team building"] },
+  ],
+  advantages: [
+    "Tim lokal Garut: paham rute, vendor, dan waktu tempuh terbaik",
+    "Satu kontak untuk semua: hotel, transport, aktivitas, dan gala dinner",
+    "Berpengalaman sebagai event organizer: MC, hiburan, backdrop, photobooth dari tim sendiri",
+    "Rincian biaya terbuka, bisa disesuaikan dengan anggaran",
+    "Tour leader mendampingi rombongan dari berangkat sampai pulang",
+  ],
+  notes: ["Semua harga adalah perkiraan dan dapat berubah setelah konfirmasi vendor.", "Bus sudah termasuk BBM, tol, parkir, dan driver.", "Belum termasuk belanja oleh-oleh pribadi dan tiket masuk tambahan."],
+};
+
+const PLANS: Record<string, { code: string; plan: TravelPlan }> = { "171819": { code: "171819", plan: elnusa } };
+
+export function findTravelPlan(code: string): TravelPlan | null {
+  const tried = code.trim();
+  for (const { code: right, plan } of Object.values(PLANS)) {
+    if (right.length !== tried.length) continue;
+    let diff = 0;
+    for (let i = 0; i < right.length; i++) diff |= right.charCodeAt(i) ^ tried.charCodeAt(i);
+    if (diff === 0) return plan;
+  }
+  return null;
+}
