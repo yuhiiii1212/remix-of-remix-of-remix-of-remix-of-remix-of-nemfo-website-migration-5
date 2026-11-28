@@ -61,7 +61,7 @@ export default function TourTravelPage() {
     <main className="travel-page travel-public bg-background text-foreground">
       <style>{eoIconCss}</style>
       <section className="relative isolate overflow-hidden bg-brand px-6 pb-20 pt-14 text-primary-foreground sm:pt-20" data-no-deer>
-        <img src={landscapeUrl} alt="Ilustrasi lanskap perkebunan teh dan pegunungan Jawa Barat" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-25 mix-blend-luminosity" fetchPriority="high" />
+        <img src={landscapeUrl} alt="Lanskap perkebunan teh dan pegunungan Jawa Barat" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-25 mix-blend-luminosity" fetchPriority="high" />
         <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full bg-primary-foreground/15 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-primary-foreground/20 blur-3xl" />
         <Burst className="wed-float pointer-events-none absolute left-[7%] top-16 h-8 w-8 text-primary-foreground/50" />
@@ -103,7 +103,7 @@ export default function TourTravelPage() {
           <p className="text-xs text-muted-foreground">Isi nama, rute, tanggal, dan jumlah peserta — pesanannya masuk ke WhatsApp NEMPO.</p>
         </div>
         <Reveal delay={80}><div className="relative mt-6 overflow-hidden rounded-3xl border-2 border-dashed border-border">
-          <img src={jeepConvoyUrl} alt="Ilustrasi konvoi jeep wisata di jalur pegunungan" className="h-40 w-full object-cover sm:h-60" loading="lazy" width={1200} height={540} />
+          <img src={jeepConvoyUrl} alt="Konvoi jeep wisata di jalur pegunungan" className="h-40 w-full object-cover sm:h-60" loading="lazy" width={1200} height={540} />
           <div className="absolute inset-0 bg-gradient-to-r from-brand-navy/80 via-brand-navy/40 to-transparent" />
           <div className="absolute inset-y-0 left-0 flex max-w-sm flex-col justify-center gap-2 p-5 sm:max-w-md sm:p-8">
             <p className={`${hand} text-lg text-brand-sky sm:text-2xl`}>satu jeep, tiga orang, satu cerita</p>
@@ -113,7 +113,7 @@ export default function TourTravelPage() {
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {jeepGarut.trips.map((trip, i) => <Reveal key={trip.name} delay={i * 60} className="h-full"><article className="wed-card-pop group flex h-full flex-col overflow-hidden rounded-3xl border-2 border-dashed border-border bg-card hover:border-brand/40">
             <div className="relative aspect-[16/10] overflow-hidden">
-              <img src={tripPhotos[i] ?? landscapeUrl} alt={`Ilustrasi ${trip.name.toLowerCase()}`} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy" width={720} height={540} />
+              <img src={tripPhotos[i] ?? landscapeUrl} alt={trip.name} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy" width={720} height={540} />
               <span className="absolute left-3 top-3 rounded-full bg-card/90 px-2.5 py-1 text-[11px] font-bold text-brand-navy">0{i + 1} · {trip.hours} jam</span>
               {trip.recommended && <span className="absolute right-3 top-3 rounded-full bg-primary px-2.5 py-1 text-[11px] font-semibold text-primary-foreground">Rekomendasi</span>}
             </div>
@@ -165,7 +165,7 @@ export default function TourTravelPage() {
         <div className="grid gap-3 md:grid-cols-3 md:gap-4">
           {content.inspirations.map((item, index) => <Reveal key={index} delay={index * 60} className="h-full"><article className="wed-card-pop flex h-full flex-col overflow-hidden rounded-3xl border-2 border-dashed border-border bg-card hover:border-brand/40 min-[420px]:flex-row md:flex-col">
             <div className="relative m-2 aspect-[16/9] overflow-hidden rounded-2xl min-[420px]:aspect-auto min-[420px]:w-[36%] min-[420px]:self-stretch md:aspect-[4/3] md:w-auto">
-              <img src={photos[index] ?? landscapeUrl} alt={`Ilustrasi ${item.title.toLowerCase()}`} className="h-full w-full object-cover" loading="lazy" width={1000} height={667} />
+              <img src={photos[index] ?? landscapeUrl} alt={item.title} className="h-full w-full object-cover" loading="lazy" width={1000} height={667} />
               <span className="absolute bottom-2 left-2 rounded-full bg-card px-2 py-0.5 text-[10px] font-bold text-brand md:bottom-3 md:left-3 md:px-3 md:py-1 md:text-xs">{item.tag}</span>
             </div>
             <div className="flex min-w-0 flex-1 flex-col px-4 pb-4 pt-2 min-[420px]:px-3 min-[420px]:pb-3 min-[420px]:pt-1.5 md:px-5 md:pb-5 md:pt-2">
@@ -226,7 +226,7 @@ export default function TourTravelPage() {
             <p className="text-xs font-bold tracking-wide text-primary">{content.formLabel}</p>
             <h2 className="mt-4 text-3xl font-bold">{tourTravel.consultationTitle}</h2>
             <p className="mt-4 max-w-md text-sm leading-7 text-muted-foreground">{tourTravel.consultationDescription}</p>
-            <img src={friendsUrl} alt="Ilustrasi teman berjalan bersama di jalur pegunungan" width={1000} height={667} loading="lazy" className="mt-6 hidden aspect-[3/2] w-full rounded-lg object-cover md:block" />
+            <img src={friendsUrl} alt="Teman berjalan bersama di jalur pegunungan" width={1000} height={667} loading="lazy" className="mt-6 hidden aspect-[3/2] w-full rounded-lg object-cover md:block" />
             <p className="mt-5 flex items-center gap-2 text-sm font-medium text-primary"><MessageCircle className="size-4 shrink-0" />{content.formNote}</p>
           </div>
           <form className="travel-consult-form min-w-0 space-y-4" onSubmit={event => { event.preventDefault(); window.open(tourTravelConsultUrl(service, destination, participants, date, notes), "_blank", "noopener,noreferrer"); }}>

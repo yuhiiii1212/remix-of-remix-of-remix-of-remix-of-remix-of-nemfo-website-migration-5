@@ -260,3 +260,7 @@
 - [x] Tour and Travel: bagian Wisata Jeep diisi foto — 7 ilustrasi (konvoi + 6 rute) dipasang di kartu rute dan pita judul, 7/7 termuat di HP 390 dan komputer 1280, tanpa overflow
 - [x] Remix: basis data dipulihkan dari database/restore-after-remix.sql + media_archive dari src/data/media-archive.json (banners 11, partners 7, portfolio_events 11, events 1, page_content 1, admin_allowlist 1, media_archive 1)
 - [x] Tour and Travel: semua foto diperkecil & dikompres — 10 file 1.484 KB → 673 KB (55% lebih ringan); 14 gambar termuat, tanpa overflow, harga tetap di atas nama rute
+
+- [ ] Hapus kata "ilustrasi" dari halaman Tour and Travel
+- [ ] Masukkan event dari Instagram https://www.instagram.com/p/DgNK4o4sRLW/ ke daftar event yang sudah beres
+- [ ] Ikat semua data (admin + halaman depan) ke website supaya tidak hilang saat pindah akun/remix

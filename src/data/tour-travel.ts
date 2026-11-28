@@ -48,7 +48,7 @@ export const travelEditorial = {
   ],
   formLabel: "PERJALANANMU DIMULAI DI SINI",
   formNote: "Konsultasi dulu, putuskan setelah detailnya jelas.",
-  photoNote: "Foto ilustrasi suasana perjalanan, bukan dokumentasi paket yang sudah berlangsung.",
+  photoNote: "Foto menggambarkan suasana perjalanan, bukan dokumentasi paket yang sudah berlangsung.",
   bonusLabel: "BONUS DARI NEMPO",
   bonusTitle: "Dokumentasi yang langsung bisa dipakai tim",
   bonusDescription: "Agency lain biasanya mengirim file mentah beberapa hari setelah acara. Nempo merapikannya jadi satu halaman website dan merilis laporan di hari yang sama.",
