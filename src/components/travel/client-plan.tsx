@@ -35,7 +35,7 @@ export function ClientPlan() {
 }
 
 function SectionHead({ no, eyebrow, title, desc, id }: { no: string; eyebrow: string; title: string; desc?: string; id?: string }) {
-  return <header className="grid gap-4 md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
+  return <header className="grid gap-4">
     <p className="tp-eyebrow flex items-baseline gap-3"><span className="tp-num">{no}</span>{eyebrow}</p>
     <div className="min-w-0">
       <h3 id={id} className="tp-title text-2xl sm:text-[2rem]">{title}</h3>
@@ -47,13 +47,13 @@ function SectionHead({ no, eyebrow, title, desc, id }: { no: string; eyebrow: st
 function PlanView({ plan }: { plan: TravelPlan }) {
   const totals = planTotals(plan);
   return <div className="tp-doc mt-4">
-    <div className="travel-hero relative isolate overflow-hidden rounded-2xl">
+    <div className="travel-hero relative isolate overflow-hidden rounded-[2rem]">
       <img src={landscapeUrl} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
       <div className="tp-hero-shade absolute inset-0 -z-10" />
       <div className="flex min-h-[420px] flex-col justify-between gap-10 p-6 sm:min-h-[480px] sm:p-12">
         <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
-          <p className="tp-hero-eyebrow min-w-0">Proposal Perjalanan · Nempo Tour & Travel</p>
-          <span className="tp-hero-chip shrink-0">Dokumen klien</span>
+          <p className="tp-hero-eyebrow min-w-0">Nempo Tour & Travel</p>
+          <span className="tp-hero-chip shrink-0">Khusus klien ✦ Nempo</span>
         </div>
         <div>
           <p className="tp-hero-eyebrow">Disiapkan untuk {plan.client}</p>
