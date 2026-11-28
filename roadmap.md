@@ -264,7 +264,8 @@
 - [x] Hapus kata "ilustrasi" dari halaman Tour and Travel — kode, isi CMS, dan benih pemulihan memakai catatan foto tanpa kata tersebut
 - [x] Masukkan event Bajidoran DJ dari Instagram https://www.instagram.com/p/DgNK4o4sRLW/ ke daftar event yang sudah beres — 27 November 2026, Good Story Cafe, poster penuh + thumbnail tersimpan di proyek, 23 tes lulus
 - [x] Ikat data bawaan admin + halaman depan ke proyek: migrasi `0001_seed_builtin_site_content` memulihkan 11 banner, 7 mitra, 12 portofolio, MusiComedy Night, isi Tour and Travel, allowlist admin, dan arsip media tanpa menimpa perubahan admin
-- [ ] Lanjutkan pengikatan data admin + frontend: konten bawaan sudah masuk benih proyek; sediakan jalur cadangan/pemulihan untuk akun, formulir baru, dan unggahan admin karena remix membuat backend baru
-- [ ] Hapus tulisan samar di tengah kolom ID pada halaman masuk admin/team; nama ID tetap nempoadmin atau nempoteam
-- [ ] Masukkan perhitungan Tour and Travel ke halaman kerja team; frontend hanya menampilkan harga utama, bukan rincian harga tambahan/perhitungan
+- [x] Pengikatan data admin + frontend: konten bawaan masuk benih proyek; admin Backup Data kini mengekspor dan memulihkan 34 kelompok data (uji unduh lengkap + pulihkan satu mitra berhasil)
+- [x] Kolom ID admin/team tidak lagi memiliki tulisan samar; label jelas untuk nempoadmin atau nempoteam
+- [x] Kalkulator Tour and Travel tersedia di ruang kerja team (modal vendor, harga jual, margin); frontend hanya menampilkan harga rute dan total, tanpa rincian harga tambahan
+- [ ] Akun login dan file fisik foto/musik/dokumen tetap perlu dibuat atau dipindahkan terpisah setelah remix karena backend baru tidak membawa identitas auth maupun berkas storage
 - [x] Remix 28 November 2026: basis data kosong dipulihkan; aturan admin otomatis aktif, 11 banner, 7 mitra, 12 portofolio, 1 event, 1 isi halaman, 1 allowlist, dan 1 arsip media
