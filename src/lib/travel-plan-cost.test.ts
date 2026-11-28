@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { busesNeeded, packageContents, packageTotal, planTotals, type TravelPlan } from "./travel-plan-cost";
+import { busesNeeded, packageContents, packagePayment, packageTotal, planTotals, roundDp, type TravelPlan } from "./travel-plan-cost";
 import { findTravelPlan } from "./travel-plan-access.server";
 
 describe("travel plan totals", () => {
@@ -47,5 +47,47 @@ describe("package inclusions follow their priced scope", () => {
     expect(packageContents(plan, nyaman).included.find(line => line.item === "Dokumentasi foto")?.price).toBe(4_500_000);
     expect(packageContents(plan, premium).included.find(line => line.item === "Dokumentasi foto & video")?.price).toBe(9_000_000);
     expect(packageContents(plan, premium).excluded).toEqual([]);
+  });
+});
+
+describe("payment terms on the client plan", () => {
+  const plan = findTravelPlan("171819");
+  it("takes 30% of the package total as DP, rounded up to the nearest Rp 10.000", () => {
+    if (!plan) throw new Error("Missing travel plan");
+    const hemat = plan.packages.find(p => p.id === "hemat");
+    const premium = plan.packages.find(p => p.id === "premium");
+    if (!hemat || !premium) throw new Error("Missing package");
+    const h = packagePayment(plan, hemat);
+    expect(h.total).toBe(356_345_000);
+    expect(h.dp).toBe(106_910_000);
+    expect(h.balance).toBe(249_435_000);
+    const p = packagePayment(plan, premium);
+    expect(p.total).toBe(474_320_000);
+    expect(p.dp).toBe(142_300_000);
+    expect(p.balance).toBe(332_020_000);
+  });
+  it("keeps DP plus balance equal to the package total", () => {
+    if (!plan) throw new Error("Missing travel plan");
+    for (const pkg of plan.packages) {
+      const pay = packagePayment(plan, pkg);
+      expect(pay.dp + pay.balance).toBe(pay.total);
+      expect(pay.dp).toBeGreaterThanOrEqual(Math.round(pay.total * 0.3));
+    }
+  });
+  it("holds the rundown until DP: terms carry 30%, H-7, and a rundown note", () => {
+    if (!plan) throw new Error("Missing travel plan");
+    expect(plan.payment?.dpPercent).toBe(30);
+    expect(plan.payment?.balanceDue).toBe("H-7 sebelum keberangkatan");
+    expect(plan.payment?.rundownNote).toContain("setelah uang muka (DP) diterima");
+  });
+  it("leaves a small plan's DP exact instead of rounding it up", () => {
+    expect(roundDp(303)).toBe(303);
+    expect(roundDp(1_000_001)).toBe(1_010_000);
+    const tiny = { pax: 10, feePercent: 0, costs: [{ item: "a", detail: "", qty: 10, unit: "pax", price: 101 }],
+      buses: [], packages: [] } as unknown as TravelPlan;
+    const pay = packagePayment(tiny, { id: "p", name: "", tagline: "", busId: null, perks: [], extras: [] });
+    expect(pay.total).toBe(1010);
+    expect(pay.dp).toBe(303);
+    expect(pay.balance).toBe(707);
   });
 });

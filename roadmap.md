@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Proposal klien Tour and Travel: ketentuan pembayaran DP 30% dan pelunasan H-7, rundown resmi dikirim setelah DP diterima; tabel di komputer, kartu per paket di HP — 11 tes lulus, diperiksa di HP 491px & komputer 1280px.
+
 - [x] Pricelist klien: carousel satu kartu di HP dan dua di komputer, kartu ringkas dengan fasilitas lengkap yang bisa dibuka; tombol geser dan rincian diperiksa di 360/491/1280px, 11 tes tetap lulus.
 
 - [x] Pricelist klien Tour and Travel: rincian fasilitas per tingkatan, yang belum termasuk, bonus, dan kebutuhan acara yang perlu dikonfirmasi; harga tetap, 11 tes lulus dan penawaran dibuka di HP/komputer.

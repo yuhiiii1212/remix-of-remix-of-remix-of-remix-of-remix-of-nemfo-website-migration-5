@@ -86,6 +86,11 @@ const elnusa: TravelPlan = {
     { id: "pria-1", name: "Pria 1", description: "Satu pembawa acara pria untuk agenda yang singkat dan padat." },
     { id: "wanita-1", name: "Wanita 1", description: "Satu pembawa acara wanita untuk agenda yang singkat dan padat." },
   ],
+  payment: {
+    dpPercent: 30,
+    balanceDue: "H-7 sebelum keberangkatan",
+    rundownNote: "Jadwal di halaman ini masih rancangan. Rundown resmi — jam kegiatan, susunan acara, nama vendor, dan kontak lapangan — baru dikirim setelah uang muka (DP) diterima tim Nempo.",
+  },
   notes: ["Semua harga adalah perkiraan dan dapat berubah setelah konfirmasi vendor.", "Bus sudah termasuk BBM, tol, parkir, dan driver.", "Belum termasuk belanja oleh-oleh pribadi dan tiket masuk tambahan."],
 };
 

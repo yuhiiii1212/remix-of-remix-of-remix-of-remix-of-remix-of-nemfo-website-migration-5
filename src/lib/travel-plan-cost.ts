@@ -4,12 +4,14 @@ export type BusOption = { id: string; name: string; capacity: number; buses: num
 export type TravelPackage = { id: string; name: string; tagline: string; busId: string | null; recommended?: boolean; extras: CostLine[]; perks: string[] };
 export type TravelBonus = { id: string; title: string; description: string; detail: string };
 export type PlanOption = { id: string; name: string; description: string };
+export type PaymentTerms = { dpPercent: number; balanceDue: string; rundownNote: string };
 export type TravelPlan = {
   client: string; title: string; dates: string; pax: number; status: string;
   itinerary: { day: string; items: string[] }[];
   rooms: string; extraActivities: string[]; souvenir: string;
   concepts: { name: string; mood: string; description: string; highlights: string[] }[]; packages: TravelPackage[]; advantages: string[];
   bonus?: TravelBonus[];
+  payment?: PaymentTerms;
   entertainment?: PlanOption[];
   mcOptions?: PlanOption[];
   costs: CostLine[]; feePercent: number; buses: BusOption[]; notes: string[];
@@ -45,4 +47,17 @@ export function packageTotal(plan: TravelPlan, pkg: TravelPackage) {
   const total = Math.round(subtotal * (1 + plan.feePercent / 100));
   const base = plan.costs.reduce((s, l) => s + lineTotal(l), 0);
   return { total, perPax: Math.round(total / plan.pax), base, bus: bus ? busTotal(bus) : 0, busName: bus?.name ?? null, fee: total - subtotal };
+}
+
+/** DP figures are rounded up to a clean Rp 10.000 above a million; smaller plans stay exact. */
+export function roundDp(n: number) {
+  return n >= 1_000_000 ? Math.ceil(n / 10_000) * 10_000 : Math.round(n);
+}
+
+/** DP, balance, and per-pax DP for one package, from the terms carried by the plan. */
+export function packagePayment(plan: TravelPlan, pkg: TravelPackage) {
+  const t = packageTotal(plan, pkg);
+  const percent = plan.payment?.dpPercent ?? 30;
+  const dp = roundDp(t.total * percent / 100);
+  return { ...t, dpPercent: percent, dp, balance: t.total - dp, dpPerPax: Math.round(dp / plan.pax) };
 }

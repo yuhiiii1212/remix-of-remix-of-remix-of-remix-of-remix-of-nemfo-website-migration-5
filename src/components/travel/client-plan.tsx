@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import { Lock, LockOpen, MapPinned, BedDouble, Bus, Compass, CircleCheck, ShoppingBag, Check, Award, X, Link2, Clapperboard, Camera, Drum, Guitar, Mic, MicVocal, Music2 } from "lucide-react";
+import { Lock, LockOpen, MapPinned, BedDouble, Bus, Compass, CircleCheck, ShoppingBag, Check, Award, X, Link2, Clapperboard, Camera, Drum, Guitar, Mic, MicVocal, Music2, Wallet, CalendarClock, ScrollText } from "lucide-react";
 import landscapeUrl from "@/assets/tour-travel-landscape.webp";
 import { Button } from "@/components/ui/button";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from "@/components/ui/carousel";
 import { openTravelPlan } from "@/lib/travel-plan.functions";
-import { packageContents, packageTotal, busTotal, lineTotal, planTotals, type TravelPlan } from "@/lib/travel-plan-cost";
+import { packageContents, packageTotal, packagePayment, busTotal, lineTotal, planTotals, type TravelPlan } from "@/lib/travel-plan-cost";
 
 const rp = (n: number) => "Rp " + n.toLocaleString("id-ID");
 
@@ -60,6 +60,7 @@ function PlanView({ plan }: { plan: TravelPlan }) {
       <h3 className="flex items-center gap-2 font-bold"><MapPinned className="size-4 text-primary" />{d.day}</h3>
       <ul className="mt-3 space-y-2 text-sm leading-6 text-muted-foreground">{d.items.map(i => <li key={i}>• {i}</li>)}</ul>
     </article>)}</div>
+    {plan.payment ? <p className="mt-3 text-xs leading-5 text-muted-foreground">Jadwal di atas masih rancangan — rundown resmi dengan jam pasti, nama vendor, dan kontak lapangan dikirim setelah DP diterima.</p> : null}
 
     <div className="mt-6 grid gap-4 md:grid-cols-3">
       <Info icon={BedDouble} title="Penginapan" text={plan.rooms} />
@@ -90,6 +91,8 @@ function PlanView({ plan }: { plan: TravelPlan }) {
         <p className="mt-4 text-xs leading-5 text-muted-foreground">Belanja oleh-oleh pribadi dan tiket aktivitas tambahan di luar rincian paket belum termasuk. Konsep dekorasi, pilihan aktivitas, hiburan, dan MC di halaman ini adalah opsi penyesuaian, bukan seluruhnya fasilitas bawaan.</p>
       </div>
     </section>
+
+    {plan.payment ? <PaymentSection plan={plan} /> : null}
 
     <h3 className="mt-8 flex items-center gap-2 text-xl font-bold"><Award className="size-5 text-primary" />Kenapa bersama Nempo</h3>
     <ul className="mt-3 grid gap-3 sm:grid-cols-2">{plan.advantages.map(a => <li key={a} className="flex gap-2 rounded-lg border border-border bg-card p-4 text-sm"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{a}</li>)}</ul>
@@ -226,6 +229,50 @@ function PackageCard({ plan, pkg }: { plan: TravelPlan; pkg: TravelPlan["package
       </details>
       <p className="mt-4 text-xs leading-5 text-muted-foreground">Perkiraan untuk {plan.pax} peserta, termasuk fee pengelolaan {plan.feePercent}%. Harga final menunggu konfirmasi vendor dan lingkup acara.</p>
     </div>
+  </article>;
+}
+
+function PaymentSection({ plan }: { plan: TravelPlan }) {
+  const terms = plan.payment;
+  if (!terms) return null;
+  const rows = plan.packages.map(pkg => ({ pkg, pay: packagePayment(plan, pkg) }));
+  return <section className="mt-10" aria-labelledby="travel-payment" data-no-deer>
+    <p className="text-xs font-bold tracking-wide text-primary">KETENTUAN PEMBAYARAN</p>
+    <h3 id="travel-payment" className="mt-2 max-w-2xl text-2xl font-black leading-tight">Rundown resmi turun setelah DP diterima</h3>
+    <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">{terms.rundownNote}</p>
+    <div className="travel-bonus-panel mt-5 grid gap-5 rounded-2xl p-5 sm:p-7 sm:grid-cols-3" data-no-deer>
+      <PayCard icon={Wallet} title={`DP ${terms.dpPercent}%`} text="Dibayar satu kali setelah salah satu paket di atas disetujui. Besarannya mengikuti total paket yang dipilih." />
+      <PayCard icon={CalendarClock} title={`Pelunasan ${terms.balanceDue}`} text="Sisa pembayaran dibayar sekali, sebelum rombongan berangkat." />
+      <PayCard icon={ScrollText} title="Rundown acara" text="Jam kegiatan, susunan acara, nama vendor, dan kontak lapangan menyusul begitu DP masuk." />
+    </div>
+    <div className="mt-5 hidden overflow-x-auto rounded-lg border border-border sm:block">
+      <table className="w-full min-w-[560px] text-sm">
+        <thead className="bg-secondary text-left"><tr><th className="p-3">Paket</th><th className="p-3 text-right">Total {plan.pax} pax</th><th className="p-3 text-right">DP {terms.dpPercent}%</th><th className="p-3 text-right">Pelunasan ({terms.balanceDue})</th></tr></thead>
+        <tbody>{rows.map(({ pkg, pay }) => <tr key={pkg.id} className="border-t border-border">
+          <td className="p-3"><p className="font-medium">{pkg.name}</p><p className="text-xs text-muted-foreground">≈ {rp(pay.dpPerPax)} DP per peserta</p></td>
+          <td className="p-3 text-right">{rp(pay.total)}</td>
+          <td className="p-3 text-right font-semibold text-primary">{rp(pay.dp)}</td>
+          <td className="p-3 text-right">{rp(pay.balance)}</td>
+        </tr>)}</tbody>
+      </table>
+    </div>
+    <ul className="mt-5 grid gap-3 sm:hidden">{rows.map(({ pkg, pay }) => <li key={pkg.id} className="rounded-lg border border-border bg-card p-4">
+      <p className="font-bold">{pkg.name}</p>
+      <p className="mt-1 text-xs leading-5 text-muted-foreground">Total {plan.pax} pax: {rp(pay.total)}</p>
+      <div className="mt-3 flex items-end justify-between gap-3">
+        <div><p className="text-xs font-semibold uppercase tracking-wide text-primary">DP {terms.dpPercent}%</p><p className="text-lg font-black leading-tight">{rp(pay.dp)}</p></div>
+        <div className="text-right"><p className="text-xs leading-5 text-muted-foreground">Pelunasan<br />{terms.balanceDue}</p><p className="mt-0.5 font-semibold">{rp(pay.balance)}</p></div>
+      </div>
+      <p className="mt-2 text-xs leading-5 text-muted-foreground">≈ {rp(pay.dpPerPax)} DP per peserta</p>
+    </li>)}</ul>
+    <p className="mt-3 text-xs leading-5 text-muted-foreground">DP dihitung dari total perkiraan tiap paket di halaman ini. Bila paket diubah, DP dan pelunasan dihitung ulang. Pembayaran dan konfirmasi paket dilakukan lewat kontak resmi Nempo.</p>
+  </section>;
+}
+
+function PayCard({ icon: Icon, title, text }: { icon: typeof Bus; title: string; text: string }) {
+  return <article className="flex gap-3">
+    <span className="travel-bonus-icon grid size-10 shrink-0 place-items-center rounded-lg"><Icon className="size-5" strokeWidth={1.75} /></span>
+    <div><p className="font-bold">{title}</p><p className="mt-1.5 text-sm leading-6 text-muted-foreground">{text}</p></div>
   </article>;
 }
 
