@@ -62,6 +62,7 @@ export default function TourTravelPage() {
           <p className="eo-hero mx-auto mt-6 max-w-xl text-sm leading-relaxed text-primary-foreground/85 sm:text-base" style={{ animationDelay: "160ms" }}>{content.heroDescription}</p>
           <div className="eo-hero mt-8 flex flex-wrap items-center justify-center gap-3" style={{ animationDelay: "240ms" }}>
             <Button size="lg" className="wed-sticker eo-btn-shine rounded-full bg-card px-7 text-brand hover:bg-card/90" onClick={() => consult(service)}>{content.heroButton}<ArrowUpRight /></Button>
+            <Button size="lg" className="wed-sticker eo-btn-shine rounded-full bg-primary px-7 text-primary-foreground hover:bg-primary/90" onClick={() => scrollTo("booking-jeep")}><MessageCircle />Booking Wisata Jeep<ArrowRight /></Button>
             <Button size="lg" variant="outline" className="rounded-full border-primary-foreground/40 bg-primary-foreground/10 px-7 text-primary-foreground hover:bg-primary-foreground/20 hover:text-primary-foreground" onClick={() => scrollTo("travel-jeep")}>Lihat Wisata Jeep<ArrowDown /></Button>
           </div>
           <div className="eo-hero mt-8 flex flex-wrap items-center justify-center gap-2" style={{ animationDelay: "320ms" }}>
@@ -86,6 +87,10 @@ export default function TourTravelPage() {
       <section id="travel-jeep" className="travel-public-section mx-auto max-w-6xl scroll-mt-24 px-5 sm:px-8" data-no-deer>
         <SectionHead eyebrow={jeepGarut.label} title={jeepGarut.title} note="siap offroad?" />
         <p className="mx-auto -mt-3 max-w-2xl text-center text-sm leading-6 text-muted-foreground">{jeepGarut.description}</p>
+        <div className="mt-5 flex flex-col items-center gap-2 text-center">
+          <Button size="lg" className="wed-sticker eo-btn-shine rounded-full bg-primary px-7 text-primary-foreground hover:bg-primary/90" onClick={() => scrollTo("booking-jeep")}><MessageCircle />Booking Wisata Jeep<ArrowRight /></Button>
+          <p className="text-xs text-muted-foreground">Isi nama, rute, tanggal, dan jumlah peserta — pesanannya masuk ke WhatsApp NEMPO.</p>
+        </div>
         <Reveal delay={80}><div className="relative mt-6 overflow-hidden rounded-3xl border-2 border-dashed border-border">
           <img src={jeepConvoyUrl} alt="Ilustrasi konvoi jeep wisata di jalur pegunungan" className="h-40 w-full object-cover sm:h-60" loading="lazy" width={1200} height={540} />
           <div className="absolute inset-0 bg-gradient-to-r from-brand-navy/80 via-brand-navy/40 to-transparent" />
