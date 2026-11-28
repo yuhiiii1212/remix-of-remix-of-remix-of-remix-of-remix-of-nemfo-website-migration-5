@@ -73,6 +73,19 @@ const elnusa: TravelPlan = {
       detail: "Jumlah laporan dan waktu terbitnya dikonfirmasi bersama tim sebelum hari-H.",
     },
   ],
+  entertainment: [
+    { id: "bajidoran", name: "Bajidoran + penari", description: "Perkusi Sunda yang hidup, ditemani penari. Paling khas Garut dan paling ramai saat tamu ikut bergoyang." },
+    { id: "akustik", name: "Akustik", description: "Gitar dan vokal dengan volume santai. Nyaman untuk makan malam, sambutan, dan obrolan yang tetap jalan." },
+    { id: "full-band", name: "Full band", description: "Band lengkap dengan sound system sendiri. Paling pas untuk puncak acara dan sesi dancing." },
+    { id: "dangdut", name: "Dangdut", description: "Organ tunggal atau orkes dangdut bersama penyanyi. Untuk bagian paling seru di malam acara." },
+  ],
+  mcOptions: [
+    { id: "pria-2", name: "Pria 2", description: "Dua pembawa acara pria. Cocok untuk agenda resmi dengan banyak sambutan dan serah terima." },
+    { id: "pria-wanita", name: "Pria 1 + Wanita 1", description: "Pasangan MC pria dan wanita. Paling fleksibel untuk gala dinner, games, dan pengumuman doorprize." },
+    { id: "wanita-2", name: "Wanita 2", description: "Dua pembawa acara wanita. Nuansa hangat dan kekeluargaan untuk acara komunitas atau keluarga besar." },
+    { id: "pria-1", name: "Pria 1", description: "Satu pembawa acara pria untuk agenda yang singkat dan padat." },
+    { id: "wanita-1", name: "Wanita 1", description: "Satu pembawa acara wanita untuk agenda yang singkat dan padat." },
+  ],
   notes: ["Semua harga adalah perkiraan dan dapat berubah setelah konfirmasi vendor.", "Bus sudah termasuk BBM, tol, parkir, dan driver.", "Belum termasuk belanja oleh-oleh pribadi dan tiket masuk tambahan."],
 };
 

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Lock, LockOpen, MapPinned, BedDouble, Bus, Compass, CircleCheck, ShoppingBag, Check, Award, X, Link2, Clapperboard, Camera } from "lucide-react";
+import { Lock, LockOpen, MapPinned, BedDouble, Bus, Compass, CircleCheck, ShoppingBag, Check, Award, X, Link2, Clapperboard, Camera, Drum, Guitar, Mic, MicVocal, Music2 } from "lucide-react";
 import landscapeUrl from "@/assets/tour-travel-landscape.webp";
 import { Button } from "@/components/ui/button";
 import { openTravelPlan } from "@/lib/travel-plan.functions";
@@ -89,6 +89,22 @@ function PlanView({ plan }: { plan: TravelPlan }) {
       </div>
     </section> : null}
 
+    {plan.entertainment?.length || plan.mcOptions?.length ? <section className="mt-10">
+      <p className="text-xs font-bold tracking-wide text-primary">PILIHAN HIBURAN & MC</p>
+      <h3 className="mt-2 text-2xl font-black leading-tight">Hiburan dan pembawa acara sesuai suasana acara</h3>
+      <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">Pilih salah satu pilihan di bawah. Formasi, durasi, dan biayanya tim Nempo sesuaikan dengan konsep acara dan anggaran yang diambil.</p>
+      <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{plan.entertainment?.map(o => { const Icon = ENTERTAINMENT_ICONS[o.id] ?? Music2; return <article key={o.id} className="rounded-lg border border-border bg-card p-5">
+        <span className="travel-bonus-icon grid size-10 place-items-center rounded-lg"><Icon className="size-5" strokeWidth={1.75} /></span>
+        <p className="mt-3 font-bold">{o.name}</p>
+        <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{o.description}</p>
+      </article>; })}</div>
+      <h4 className="mt-7 flex items-center gap-2 text-lg font-bold"><Mic className="size-4 text-primary" />Pilihan MC</h4>
+      <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">{plan.mcOptions?.map(o => <article key={o.id} className="rounded-lg border border-border bg-card p-4">
+        <p className="font-bold">{o.name}</p>
+        <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{o.description}</p>
+      </article>)}</div>
+    </section> : null}
+
     <h3 className="mt-8 flex items-center gap-2 text-xl font-bold"><Bus className="size-5 text-primary" />Opsi bus</h3>
     <div className="mt-3 grid gap-4 sm:grid-cols-2">{plan.buses.map(b => <article key={b.id} className="rounded-lg border border-border bg-card p-5 text-sm">
       <p className="font-bold">{b.name}</p>
@@ -146,6 +162,7 @@ function PackageCard({ plan, pkg }: { plan: TravelPlan; pkg: TravelPlan["package
 }
 
 const BONUS_ICONS: Record<string, typeof Bus> = { "dokumentasi-digital": Link2, "live-report": Clapperboard };
+const ENTERTAINMENT_ICONS: Record<string, typeof Bus> = { "bajidoran": Drum, "akustik": Guitar, "full-band": Music2, "dangdut": MicVocal };
 
 function Info({ icon: Icon, title, text }: { icon: typeof Bus; title: string; text: string }) {
   return <article className="rounded-lg border border-border bg-card p-5"><h3 className="flex items-center gap-2 font-bold"><Icon className="size-4 text-primary" />{title}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{text}</p></article>;

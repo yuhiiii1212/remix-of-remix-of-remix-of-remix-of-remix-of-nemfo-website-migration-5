@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { tourTravelConsultUrl } from "./tour-travel";
+import { travelEditorial, tourTravelConsultUrl } from "./tour-travel";
 import { NEMPO_CONSULT_URL } from "@/lib/contact";
 
 describe("tour travel consultation", () => {
@@ -16,5 +16,18 @@ describe("tour travel consultation", () => {
     expect(text).toContain("Tujuan: Ingin diskusi");
     expect(text).toContain("Rencana tanggal: Fleksibel");
     expect(text).toContain("Jumlah peserta: Belum ditentukan");
+  });
+});
+
+describe("tour travel public bonus section", () => {
+  it("offers the digital documentation link bonus", () => {
+    const bonus = travelEditorial.bonus.find(b => b.id === "dokumentasi-digital");
+    expect(bonus?.title).toContain("tautan");
+    expect(bonus?.description).toContain("halaman website");
+  });
+  it("offers the same-day live report bonus", () => {
+    const bonus = travelEditorial.bonus.find(b => b.id === "live-report");
+    expect(bonus?.title).toContain("hari yang sama");
+    expect(bonus?.description).toContain("meliput");
   });
 });

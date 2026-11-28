@@ -49,6 +49,13 @@ export const travelEditorial = {
   formLabel: "PERJALANANMU DIMULAI DI SINI",
   formNote: "Konsultasi dulu, putuskan setelah detailnya jelas.",
   photoNote: "Foto ilustrasi suasana perjalanan, bukan dokumentasi paket yang sudah berlangsung.",
+  bonusLabel: "BONUS DARI NEMPO",
+  bonusTitle: "Dokumentasi yang langsung bisa dipakai tim",
+  bonusDescription: "Agency lain biasanya mengirim file mentah beberapa hari setelah acara. Nempo merapikannya jadi satu halaman website dan merilis laporan di hari yang sama.",
+  bonus: [
+    { id: "dokumentasi-digital", title: "Dokumentasi digital dalam satu tautan", description: "Semua foto dan video kegiatan dirapikan menjadi satu halaman website. Cukup bagikan tautannya, seluruh tim bisa membuka, menyimpan, dan membagikan hasilnya sendiri-sendiri tanpa menunggu file dikirim satu per satu.", detail: "Halaman dokumentasi dibuat khusus untuk kegiatan Anda dan bisa dibuka di ponsel maupun laptop." },
+    { id: "live-report", title: "Live report kegiatan, edit hari yang sama", description: "Tim dokumentasi Nempo meliput jalannya acara dan merilis laporan singkat di hari yang sama, jadi cerita kegiatan sudah bisa dibagikan saat suasananya masih hangat.", detail: "Jumlah laporan dan waktu terbitnya dikonfirmasi bersama tim sebelum hari-H." },
+  ],
 };
 
 export function tourTravelConsultUrl(service: string, destination: string, participants: string, date: string, notes: string) {

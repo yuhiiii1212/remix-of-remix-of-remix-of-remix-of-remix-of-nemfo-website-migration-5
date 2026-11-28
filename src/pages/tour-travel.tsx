@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowDown, ArrowRight, Check, Compass, MapPinned, MessageCircle, Route, Users } from "lucide-react";
+import { ArrowDown, ArrowRight, Check, Clapperboard, Compass, Link2, MapPinned, MessageCircle, Route, Users } from "lucide-react";
 import landscapeUrl from "@/assets/tour-travel-landscape.webp";
 import friendsUrl from "@/assets/tour-friends.webp";
 import coastUrl from "@/assets/tour-coast.webp";
@@ -12,6 +12,7 @@ import { tourTravel, travelEditorial as content, tourTravelConsultUrl } from "@/
 
 const icons = [Compass, Users, MapPinned, Route];
 const photos = [landscapeUrl, coastUrl, friendsUrl];
+const bonusIcons: Record<string, typeof Compass> = { "dokumentasi-digital": Link2, "live-report": Clapperboard };
 const inputClass = "min-h-12 min-w-0 w-full rounded-md border border-input bg-background px-3 text-base text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary";
 
 export default function TourTravelPage() {
@@ -84,10 +85,26 @@ export default function TourTravelPage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+      <section className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14" data-no-deer>
         <div className="grid gap-8 md:grid-cols-[1fr_1.3fr]">
           <div><Compass className="size-9 text-primary" /><h2 className="mt-4 text-3xl font-bold leading-tight">{content.planningTitle}</h2><p className="mt-4 text-sm leading-7 text-muted-foreground">{content.planningDescription}</p></div>
           <ol className="space-y-6">{content.steps.map((step, index) => <li key={index} className="flex gap-4"><span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-secondary text-sm font-bold text-primary">0{index + 1}</span><div className="border-b border-border pb-5"><h3 className="text-lg font-bold">{step.title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{step.description}</p></div></li>)}</ol>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
+        <p className="text-xs font-bold tracking-wide text-primary">{content.bonusLabel}</p>
+        <h2 className="mt-3 max-w-2xl text-3xl font-black leading-tight">{content.bonusTitle}</h2>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">{content.bonusDescription}</p>
+        <div className="travel-bonus-panel mt-6 grid gap-6 rounded-2xl p-5 sm:p-7 md:grid-cols-2" data-no-deer>
+          {content.bonus.map((item) => { const Icon = bonusIcons[item.id] ?? Link2; return <article key={item.id} className="flex gap-4">
+            <span className="travel-bonus-icon grid size-11 shrink-0 place-items-center rounded-xl"><Icon className="size-5" strokeWidth={1.75} /></span>
+            <div>
+              <p className="text-base font-bold">{item.title}</p>
+              <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{item.description}</p>
+              <p className="travel-bonus-note mt-3 text-xs leading-5">{item.detail}</p>
+            </div>
+          </article>; })}
         </div>
       </section>
 

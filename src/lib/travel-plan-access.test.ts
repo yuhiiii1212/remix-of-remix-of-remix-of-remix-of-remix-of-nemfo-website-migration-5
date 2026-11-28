@@ -15,3 +15,15 @@ describe("client travel plan documentation bonus", () => {
     expect(bonus?.description).toContain("meliput");
   });
 });
+
+describe("client travel plan entertainment and MC choices", () => {
+  it("lists the four entertainment choices", () => {
+    expect(plan?.entertainment?.map(o => o.name)).toEqual(["Bajidoran + penari", "Akustik", "Full band", "Dangdut"]);
+  });
+  it("lists five MC formations using pria and wanita", () => {
+    expect(plan?.mcOptions?.map(o => o.name)).toEqual(["Pria 2", "Pria 1 + Wanita 1", "Wanita 2", "Pria 1", "Wanita 1"]);
+    for (const option of plan?.mcOptions ?? []) {
+      expect(option.name).not.toMatch(/cowok|cewek|perempuan|laki/i);
+    }
+  });
+});

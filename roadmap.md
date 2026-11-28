@@ -1,7 +1,8 @@
 # Roadmap
 
-- [ ] Tour and Travel: tampilkan bonus dokumentasi juga di halaman publik.
-- [ ] Proposal klien Tour and Travel: tambahkan pilihan hiburan (bajidoran + penari, akustik, full band, dangdut) dan lima formasi MC dengan istilah pria/wanita.
+- [x] Tour and Travel: tampilkan bonus dokumentasi juga di halaman publik; diperiksa di HP 390px dan komputer 1280px, 4 tes lulus
+- [x] Proposal klien Tour and Travel: tambahkan pilihan hiburan (bajidoran + penari, akustik, full band, dangdut) dan lima formasi MC dengan istilah pria/wanita; dibuka dengan kode akses di komputer, 4 tes lulus
+- [x] Tour and Travel: rusa hias tidak lagi menutupi tulisan langkah perencanaan di HP (bagian itu diberi pengecualian yang sama seperti halaman lain)
 
 - [x] Percantik Tour and Travel: foto, inspirasi perjalanan, pilihan trip, alur konsultasi, tanya jawab; HP 360/491px dan komputer diperiksa, teks baru CMS → situs teruji dengan akun uji
 
