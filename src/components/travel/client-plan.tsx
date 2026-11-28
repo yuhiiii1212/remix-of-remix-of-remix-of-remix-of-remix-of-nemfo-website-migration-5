@@ -22,7 +22,7 @@ export function ClientPlan() {
   return <section id="travel-klien" className="mx-auto min-h-[70vh] max-w-6xl px-5 py-10 sm:px-8 sm:py-14">
     <p className="flex items-center gap-2 text-xs font-bold tracking-wide text-primary">{plan ? <LockOpen className="size-4" /> : <Lock className="size-4" />}RENCANA & HARGA KLIEN</p>
     {!plan ? <div className="mt-3 max-w-xl">
-      <h2 className="text-3xl font-bold leading-tight">Perencanaan dan harga khusus klien</h2>
+      <h2 className="tp-title text-3xl sm:text-4xl">Perencanaan dan harga khusus klien</h2>
       <p className="mt-3 text-sm leading-6 text-muted-foreground">Halaman ini hanya untuk klien yang sudah berkonsultasi. Masukkan kode akses dari tim Nempo.</p>
       <form onSubmit={submit} className="mt-5 flex gap-2">
         <label htmlFor="travel-code" className="sr-only">Kode akses</label>
@@ -34,49 +34,71 @@ export function ClientPlan() {
   </section>;
 }
 
+function SectionHead({ no, eyebrow, title, desc, id }: { no: string; eyebrow: string; title: string; desc?: string; id?: string }) {
+  return <header className="grid gap-4 md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
+    <p className="tp-eyebrow flex items-baseline gap-3"><span className="tp-num">{no}</span>{eyebrow}</p>
+    <div className="min-w-0">
+      <h3 id={id} className="tp-title text-2xl sm:text-[2rem]">{title}</h3>
+      {desc ? <p className="mt-3 max-w-2xl text-[0.95rem] leading-7 text-muted-foreground">{desc}</p> : null}
+    </div>
+  </header>;
+}
+
 function PlanView({ plan }: { plan: TravelPlan }) {
   const totals = planTotals(plan);
-  return <div className="mt-3">
-    <div className="travel-hero relative isolate overflow-hidden rounded-xl">
+  return <div className="tp-doc mt-4">
+    <div className="travel-hero relative isolate overflow-hidden rounded-2xl">
       <img src={landscapeUrl} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
-      <div className="travel-hero-shade absolute inset-0 -z-10" />
-      <div className="p-6 sm:p-10">
-        <p className="text-xs font-bold tracking-wide">PROPOSAL KHUSUS · {plan.client.toUpperCase()}</p>
-        <h2 className="mt-3 text-3xl font-black leading-tight sm:text-5xl">{plan.title}</h2>
-        <div className="mt-5 flex flex-wrap gap-2 text-xs font-semibold">{[plan.dates, `${plan.pax} pax`, "Garut, Jawa Barat"].map(t => <span key={t} className="travel-photo-caption rounded-sm px-2.5 py-1.5">{t}</span>)}</div>
-        <p className="mt-4 text-xs">{plan.status}</p>
+      <div className="tp-hero-shade absolute inset-0 -z-10" />
+      <div className="flex min-h-[420px] flex-col justify-between gap-10 p-6 sm:min-h-[480px] sm:p-12">
+        <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
+          <p className="tp-hero-eyebrow min-w-0">Proposal Perjalanan · Nempo Tour & Travel</p>
+          <span className="tp-hero-chip shrink-0">Dokumen klien</span>
+        </div>
+        <div>
+          <p className="tp-hero-eyebrow">Disiapkan untuk {plan.client}</p>
+          <h2 className="tp-hero-title mt-4 max-w-3xl text-4xl sm:text-6xl">{plan.title}</h2>
+        </div>
+        <dl className="tp-hero-facts grid grid-cols-2 sm:grid-cols-4">
+          {[["Tanggal", plan.dates], ["Peserta", `${plan.pax} orang`], ["Destinasi", "Garut, Jawa Barat"], ["Status", plan.status]].map(([k, v]) => <div key={k} className="min-w-0 px-4 py-3 sm:px-5">
+            <dt className="text-[0.68rem] font-medium uppercase tracking-[0.16em] opacity-70">{k}</dt>
+            <dd className="mt-1 text-sm font-semibold leading-5">{v}</dd>
+          </div>)}
+        </dl>
       </div>
     </div>
 
-    <h3 className="mt-8 text-xl font-bold">Pilihan konsep acara</h3>
-    <div className="mt-3 grid gap-4 md:grid-cols-3">{plan.concepts.map((c, i) => <article key={c.name} className="flex flex-col rounded-lg border border-border bg-card p-5">
-      <span className={`w-fit rounded-sm px-2 py-1 text-xs font-medium ${i % 2 === 0 ? "travel-label-warm" : "travel-label-sky"}`}>{c.mood}</span>
-      <p className="mt-3 text-lg font-bold">{c.name}</p>
-      <p className="mt-2 text-sm leading-6 text-muted-foreground">{c.description}</p>
-      <ul className="mt-4 space-y-1.5 text-sm">{c.highlights.map(h => <li key={h} className="flex gap-2"><CircleCheck className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={1.75} />{h}</li>)}</ul>
-    </article>)}</div>
+    <section className="tp-section">
+      <SectionHead no="01" eyebrow="Konsep" title="Pilihan konsep acara" desc="Tiga arah suasana yang bisa dipilih atau dipadukan. Detail dekorasi dan aktivitas disesuaikan setelah konsep disepakati." />
+      <div className="tp-grid mt-8 md:grid-cols-3">{plan.concepts.map((c, i) => <article key={c.name} className="tp-cell flex flex-col">
+        <p className="tp-meta">Konsep {String(i + 1).padStart(2, "0")} · {c.mood}</p>
+        <p className="mt-4 text-xl font-semibold tracking-tight">{c.name}</p>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">{c.description}</p>
+        <ul className="mt-5 space-y-2 border-t border-border pt-4 text-sm">{c.highlights.map(h => <li key={h} className="flex gap-2.5"><Check className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={2} />{h}</li>)}</ul>
+      </article>)}</div>
+    </section>
 
-    <div className="mt-6 grid gap-4 md:grid-cols-3">{plan.itinerary.map(d => <article key={d.day} className="rounded-lg border border-border bg-card p-5">
-      <h3 className="flex items-center gap-2 font-bold"><MapPinned className="size-4 text-primary" />{d.day}</h3>
-      <ul className="mt-3 space-y-2 text-sm leading-6 text-muted-foreground">{d.items.map(i => <li key={i}>• {i}</li>)}</ul>
-    </article>)}</div>
-    {plan.payment ? <p className="mt-3 text-xs leading-5 text-muted-foreground">Jadwal di atas masih rancangan — rundown resmi dengan jam pasti, nama vendor, dan kontak lapangan dikirim setelah DP diterima.</p> : null}
+    <section className="tp-section">
+      <SectionHead no="02" eyebrow="Itinerary" title="Rancangan perjalanan" desc={plan.payment ? "Jadwal masih rancangan — rundown resmi dengan jam pasti, nama vendor, dan kontak lapangan dikirim setelah DP diterima." : undefined} />
+      <ol className="mt-8 grid gap-8 md:grid-cols-3 md:gap-6">{plan.itinerary.map((d, i) => <li key={d.day} className="tp-day">
+        <p className="tp-meta flex items-center gap-2"><MapPinned className="size-3.5" />Hari {i + 1}</p>
+        <h4 className="mt-2 text-lg font-semibold tracking-tight">{d.day}</h4>
+        <ul className="mt-4 space-y-3 text-sm leading-6 text-muted-foreground">{d.items.map(it => <li key={it} className="tp-step">{it}</li>)}</ul>
+      </li>)}</ol>
+      <div className="tp-grid mt-10 md:grid-cols-3">
+        <Info icon={BedDouble} title="Penginapan" text={plan.rooms} />
+        <Info icon={Compass} title="Aktivitas tambahan" text={plan.extraActivities.join(" · ")} />
+        <Info icon={ShoppingBag} title="Oleh-oleh" text={plan.souvenir} />
+      </div>
+    </section>
 
-    <div className="mt-6 grid gap-4 md:grid-cols-3">
-      <Info icon={BedDouble} title="Penginapan" text={plan.rooms} />
-      <Info icon={Compass} title="Rekomendasi aktivitas tambahan" text={plan.extraActivities.join(" · ")} />
-      <Info icon={ShoppingBag} title="Tempat oleh-oleh" text={plan.souvenir} />
-    </div>
-
-    <section className="mt-8" aria-labelledby="travel-pricelist" data-no-deer>
-      <p className="text-xs font-bold tracking-wide text-primary">PRICELIST & KELENGKAPAN ACARA</p>
-      <h3 id="travel-pricelist" className="mt-2 text-2xl font-bold">Beda paket, beda yang didapat</h3>
-      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">Hemat berisi kebutuhan inti tanpa bus. Nyaman menambah bus pariwisata dan fotografer. Premium menggunakan bus legrest, dokumentasi foto + video, merchandise, serta team building. Rincian berikut mengikuti perkiraan biaya saat ini.</p>
+    <section className="tp-section" aria-labelledby="travel-pricelist" data-no-deer>
+      <SectionHead no="03" id="travel-pricelist" eyebrow="Pricelist" title="Beda paket, beda yang didapat" desc="Hemat berisi kebutuhan inti tanpa bus. Nyaman menambah bus pariwisata dan fotografer. Premium menggunakan bus legrest, dokumentasi foto + video, merchandise, serta team building." />
       <PackageCarousel plan={plan} />
-      <div className="mt-6 border-y border-border py-6">
-        <h4 className="flex items-center gap-2 font-bold"><CircleCheck className="size-5 text-primary" />Kebutuhan acara yang masih perlu dikonfirmasi</h4>
+      <div className="tp-callout mt-10">
+        <h4 className="flex items-center gap-2 font-semibold"><ScrollText className="size-4 text-primary" />Kebutuhan acara yang masih perlu dikonfirmasi</h4>
         <p className="mt-2 text-sm leading-6 text-muted-foreground">Belum tercantum sebagai biaya tersendiri atau spesifikasinya belum ditetapkan. Tidak otomatis termasuk dalam harga paket.</p>
-        <ul className="mt-4 grid gap-x-8 gap-y-3 text-sm leading-6 sm:grid-cols-2">
+        <ul className="mt-5 grid gap-x-10 gap-y-3 text-sm leading-6 sm:grid-cols-2">
           {[
             "Ruang rapat, kapasitas, susunan kursi, dan durasi pemakaian.",
             "Proyektor / LED, layar, mikrofon rapat, dan operator teknis.",
@@ -86,71 +108,69 @@ function PlanView({ plan }: { plan: TravelPlan }) {
             "Pilihan hiburan pengganti, jumlah pemain, durasi, dan kebutuhan sound system.",
             "Tim medis / P3K, cakupan asuransi selain rafting, dan rencana cuaca buruk.",
             "Jumlah hasil dokumentasi, jadwal live report, serta masa akses website bonus.",
-          ].map(item => <li key={item} className="flex gap-2"><Compass className="mt-1 size-4 shrink-0 text-muted-foreground" /><span>{item}</span></li>)}
+          ].map((item, i) => <li key={item} className="grid grid-cols-[1.75rem_minmax(0,1fr)]"><span className="tp-meta pt-0.5">{String(i + 1).padStart(2, "0")}</span><span>{item}</span></li>)}
         </ul>
-        <p className="mt-4 text-xs leading-5 text-muted-foreground">Belanja oleh-oleh pribadi dan tiket aktivitas tambahan di luar rincian paket belum termasuk. Konsep dekorasi, pilihan aktivitas, hiburan, dan MC di halaman ini adalah opsi penyesuaian, bukan seluruhnya fasilitas bawaan.</p>
+        <p className="mt-5 border-t border-border pt-4 text-xs leading-5 text-muted-foreground">Belanja oleh-oleh pribadi dan tiket aktivitas tambahan di luar rincian paket belum termasuk. Konsep dekorasi, pilihan aktivitas, hiburan, dan MC di halaman ini adalah opsi penyesuaian, bukan seluruhnya fasilitas bawaan.</p>
       </div>
     </section>
 
     {plan.payment ? <PaymentSection plan={plan} /> : null}
 
-    <h3 className="mt-8 flex items-center gap-2 text-xl font-bold"><Award className="size-5 text-primary" />Kenapa bersama Nempo</h3>
-    <ul className="mt-3 grid gap-3 sm:grid-cols-2">{plan.advantages.map(a => <li key={a} className="flex gap-2 rounded-lg border border-border bg-card p-4 text-sm"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{a}</li>)}</ul>
+    <section className="tp-section">
+      <SectionHead no={plan.payment ? "05" : "04"} eyebrow="Keunggulan" title="Kenapa bersama Nempo" />
+      <ul className="tp-grid mt-8 sm:grid-cols-2">{plan.advantages.map((a, i) => <li key={a} className="tp-cell sm:last:odd:col-span-2 grid grid-cols-[2rem_minmax(0,1fr)] text-sm leading-6"><span className="tp-meta pt-0.5">{String(i + 1).padStart(2, "0")}</span><span>{a}</span></li>)}</ul>
 
-    {plan.bonus?.length ? <section className="mt-10">
-      <p className="text-xs font-bold tracking-wide text-primary">BONUS DARI NEMPO</p>
-      <h3 className="mt-2 text-2xl font-black leading-tight">Dokumentasi yang langsung bisa dipakai tim</h3>
-      <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">Agency lain biasanya mengirim file mentah beberapa hari setelah acara. Nempo merapikannya jadi satu halaman website dan merilis laporan di hari yang sama.</p>
-      <div className="travel-bonus-panel mt-5 grid gap-6 rounded-2xl p-5 sm:p-7 md:grid-cols-2" data-no-deer>
-        {plan.bonus.map(b => { const Icon = BONUS_ICONS[b.id] ?? Camera; return <article key={b.id} className="flex gap-4">
-          <span className="travel-bonus-icon grid size-11 shrink-0 place-items-center rounded-xl"><Icon className="size-5" strokeWidth={1.75} /></span>
-          <div>
-            <p className="text-base font-bold">{b.title}</p>
-            <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{b.description}</p>
-            <p className="travel-bonus-note mt-3 text-xs leading-5">{b.detail}</p>
+      {plan.bonus?.length ? <div className="tp-dark mt-10 rounded-2xl p-6 sm:p-10" data-no-deer>
+        <p className="tp-hero-eyebrow">Bonus dari Nempo</p>
+        <h4 className="tp-title mt-3 max-w-2xl text-2xl sm:text-3xl">Dokumentasi yang langsung bisa dipakai tim</h4>
+        <p className="mt-3 max-w-2xl text-sm leading-7 opacity-75">Agency lain biasanya mengirim file mentah beberapa hari setelah acara. Nempo merapikannya jadi satu halaman website dan merilis laporan di hari yang sama.</p>
+        <div className="mt-8 grid gap-8 md:grid-cols-2">{plan.bonus.map(b => { const Icon = BONUS_ICONS[b.id] ?? Camera; return <article key={b.id} className="tp-dark-item flex gap-4 pt-6">
+          <span className="tp-dark-icon grid size-11 shrink-0 place-items-center rounded-full"><Icon className="size-5" strokeWidth={1.5} /></span>
+          <div className="min-w-0">
+            <p className="text-base font-semibold">{b.title}</p>
+            <p className="mt-1.5 text-sm leading-6 opacity-75">{b.description}</p>
+            <p className="mt-3 text-xs leading-5 opacity-60">{b.detail}</p>
           </div>
-        </article>; })}
-      </div>
-    </section> : null}
+        </article>; })}</div>
+      </div> : null}
+    </section>
 
-    {plan.entertainment?.length || plan.mcOptions?.length ? <section className="mt-10">
-      <p className="text-xs font-bold tracking-wide text-primary">PILIHAN HIBURAN & MC</p>
-      <h3 className="mt-2 text-2xl font-black leading-tight">Hiburan dan pembawa acara sesuai suasana acara</h3>
-      <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">Pilih salah satu pilihan di bawah. Formasi, durasi, dan biayanya tim Nempo sesuaikan dengan konsep acara dan anggaran yang diambil.</p>
-      <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{plan.entertainment?.map(o => { const Icon = ENTERTAINMENT_ICONS[o.id] ?? Music2; return <article key={o.id} className="rounded-lg border border-border bg-card p-5">
-        <span className="travel-bonus-icon grid size-10 place-items-center rounded-lg"><Icon className="size-5" strokeWidth={1.75} /></span>
-        <p className="mt-3 font-bold">{o.name}</p>
+    {plan.entertainment?.length || plan.mcOptions?.length ? <section className="tp-section">
+      <SectionHead no={plan.payment ? "06" : "05"} eyebrow="Hiburan & MC" title="Hiburan dan pembawa acara sesuai suasana" desc="Pilih salah satu. Formasi, durasi, dan biayanya disesuaikan dengan konsep acara dan anggaran yang diambil." />
+      <div className="tp-grid mt-8 sm:grid-cols-2 lg:grid-cols-4">{plan.entertainment?.map(o => { const Icon = ENTERTAINMENT_ICONS[o.id] ?? Music2; return <article key={o.id} className="tp-cell">
+        <span className="tp-icon grid size-10 place-items-center rounded-full"><Icon className="size-[18px]" strokeWidth={1.5} /></span>
+        <p className="mt-5 font-semibold tracking-tight">{o.name}</p>
         <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{o.description}</p>
       </article>; })}</div>
-      <h4 className="mt-7 flex items-center gap-2 text-lg font-bold"><Mic className="size-4 text-primary" />Pilihan MC</h4>
-      <div className="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">{plan.mcOptions?.map(o => <article key={o.id} className="rounded-lg border border-border bg-card p-4">
-        <p className="font-bold">{o.name}</p>
+      <h4 className="tp-meta mt-10 flex items-center gap-2"><Mic className="size-3.5" />Formasi MC</h4>
+      <div className="tp-grid mt-4 sm:grid-cols-2 lg:grid-cols-5">{plan.mcOptions?.map(o => <article key={o.id} className="tp-cell">
+        <p className="font-semibold tracking-tight">{o.name}</p>
         <p className="mt-1.5 text-sm leading-6 text-muted-foreground">{o.description}</p>
       </article>)}</div>
     </section> : null}
 
-    <h3 className="mt-8 flex items-center gap-2 text-xl font-bold"><Bus className="size-5 text-primary" />Opsi bus</h3>
-    <div className="mt-3 grid gap-4 sm:grid-cols-2">{plan.buses.map(b => <article key={b.id} className="rounded-lg border border-border bg-card p-5 text-sm">
-      <p className="font-bold">{b.name}</p>
-      <p className="mt-1 text-muted-foreground">Kapasitas {b.capacity} kursi/bus · butuh {b.buses} bus · {b.days} hari</p>
-      <p className="mt-2 font-semibold">{rp(busTotal(b))}</p>
-    </article>)}</div>
-
-    <h3 className="mt-8 text-xl font-bold">Rincian biaya (di luar bus)</h3>
-    <div className="mt-3 overflow-x-auto rounded-lg border border-border">
-      <table className="w-full min-w-[560px] text-sm">
-        <thead className="bg-secondary text-left"><tr><th className="p-3">Item</th><th className="p-3">Jumlah</th><th className="p-3 text-right">Harga</th><th className="p-3 text-right">Total</th></tr></thead>
-        <tbody>{plan.costs.map(l => <tr key={l.item} className="border-t border-border"><td className="p-3"><p className="font-medium">{l.item}</p><p className="text-xs text-muted-foreground">{l.detail}</p></td><td className="p-3">{l.qty} {l.unit}</td><td className="p-3 text-right">{rp(l.price)}</td><td className="p-3 text-right font-medium">{rp(lineTotal(l))}</td></tr>)}</tbody>
-      </table>
-    </div>
-
-    <h3 className="mt-8 text-xl font-bold">Simulasi total (termasuk fee pengelolaan {plan.feePercent}%)</h3>
-    <div className="mt-3 grid gap-4 sm:grid-cols-3">{totals.map(t => <article key={t.id} className="rounded-lg border border-border bg-card p-5">
-      <p className="text-sm font-semibold text-primary">{t.label}</p>
-      <p className="mt-2 text-2xl font-black">{rp(t.total)}</p>
-      <p className="mt-1 text-xs text-muted-foreground">≈ {rp(t.perPax)} / pax</p>
-    </article>)}</div>
-    <ul className="mt-5 space-y-1 text-xs leading-5 text-muted-foreground">{plan.notes.map(n => <li key={n}>* {n}</li>)}</ul>
+    <section className="tp-section">
+      <SectionHead no={plan.payment ? "07" : "06"} eyebrow="Lampiran biaya" title="Rincian biaya" />
+      <h4 className="tp-meta mt-8 flex items-center gap-2"><Bus className="size-3.5" />Opsi bus</h4>
+      <div className="tp-grid mt-4 sm:grid-cols-2">{plan.buses.map(b => <article key={b.id} className="tp-cell grid grid-cols-[minmax(0,1fr)_auto] items-end gap-4 text-sm">
+        <div className="min-w-0"><p className="font-semibold">{b.name}</p><p className="mt-1 text-muted-foreground">{b.capacity} kursi/bus · {b.buses} bus · {b.days} hari</p></div>
+        <p className="tp-figure text-base">{rp(busTotal(b))}</p>
+      </article>)}</div>
+      <h4 className="tp-meta mt-10">Biaya di luar bus</h4>
+      <div className="mt-4 overflow-x-auto rounded-xl border border-border">
+        <table className="tp-table w-full min-w-[560px] text-sm">
+          <thead><tr><th>Item</th><th>Jumlah</th><th className="text-right">Harga</th><th className="text-right">Total</th></tr></thead>
+          <tbody>{plan.costs.map(l => <tr key={l.item}><td><p className="font-medium">{l.item}</p><p className="text-xs text-muted-foreground">{l.detail}</p></td><td className="whitespace-nowrap">{l.qty} {l.unit}</td><td className="tp-figure text-right">{rp(l.price)}</td><td className="tp-figure text-right font-semibold">{rp(lineTotal(l))}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <h4 className="tp-meta mt-10">Simulasi total · termasuk fee pengelolaan {plan.feePercent}%</h4>
+      <div className="tp-grid mt-4 sm:grid-cols-3">{totals.map(t => <article key={t.id} className="tp-cell">
+        <p className="text-sm font-medium text-muted-foreground">{t.label}</p>
+        <p className="tp-figure mt-2 text-2xl font-semibold">{rp(t.total)}</p>
+        <p className="mt-1 text-xs text-muted-foreground">≈ {rp(t.perPax)} / orang</p>
+      </article>)}</div>
+      <ul className="mt-6 space-y-1.5 text-xs leading-5 text-muted-foreground">{plan.notes.map(n => <li key={n}>* {n}</li>)}</ul>
+    </section>
   </div>;
 }
 
@@ -189,12 +209,12 @@ function PackageCard({ plan, pkg }: { plan: TravelPlan; pkg: TravelPlan["package
     ...allExtras.map(name => { const e = pkg.extras.find(x => x.item === name); return [name, e ? lineTotal(e) : null] as [string, number | null]; }),
     [`Fee pengelolaan ${plan.feePercent}%`, t.fee],
   ];
-  return <article aria-label={pkg.name} className={`relative flex h-[min(560px,78svh)] min-h-[440px] min-w-0 flex-col overflow-hidden rounded-lg border bg-card ${pkg.recommended ? "border-primary ring-1 ring-primary" : "border-border"}`}>
-    <div className={`shrink-0 p-4 sm:p-5 ${pkg.recommended ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground"}`}>
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2"><p className="min-w-0 text-lg font-black">{pkg.name}</p>{pkg.recommended && <Award aria-label="Direkomendasikan" className="size-5 shrink-0" />}</div>
+  return <article aria-label={pkg.name} className={`relative flex h-[min(560px,78svh)] min-h-[440px] min-w-0 flex-col overflow-hidden rounded-2xl border bg-card ${pkg.recommended ? "tp-pkg-featured" : "border-border"}`}>
+    <div className={`shrink-0 border-b border-border p-5 sm:p-6 ${pkg.recommended ? "tp-dark" : ""}`}>
+      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2"><p className="min-w-0 text-lg font-semibold tracking-tight">{pkg.name}</p>{pkg.recommended && <span className="tp-badge shrink-0"><Award aria-hidden className="size-3.5" />Rekomendasi</span>}</div>
       <p className="mt-1 text-xs opacity-80">{pkg.tagline}</p>
-      <p className="mt-3 text-xs font-semibold uppercase tracking-wide opacity-80">Per orang</p>
-      <p className="text-2xl font-black">{rp(t.perPax)}</p>
+      <p className="mt-5 text-[0.68rem] font-medium uppercase tracking-[0.16em] opacity-70">Per orang</p>
+      <p className="tp-figure text-3xl font-semibold">{rp(t.perPax)}</p>
       <p className="mt-1 text-sm opacity-80">Total {plan.pax} pax: <b>{rp(t.total)}</b></p>
     </div>
     <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-5">
@@ -225,7 +245,7 @@ function PackageCard({ plan, pkg }: { plan: TravelPlan; pkg: TravelPlan["package
         <span className="flex min-w-0 gap-2">{v === null ? <X className="mt-0.5 size-4 shrink-0" /> : <Check className="mt-0.5 size-4 shrink-0 text-primary" />}<span className={`break-words ${v === null ? "line-through" : ""}`}>{label}</span></span>
         <span className="shrink-0 font-semibold">{v === null ? "—" : rp(v)}</span>
       </li>)}</ul>
-      <div className="mt-2 flex justify-between border-t-2 border-foreground pt-3 font-black"><span>Total</span><span>{rp(t.total)}</span></div>
+      <div className="mt-2 flex justify-between border-t-2 border-foreground pt-3 font-semibold"><span>Total</span><span>{rp(t.total)}</span></div>
       </details>
       <p className="mt-4 text-xs leading-5 text-muted-foreground">Perkiraan untuk {plan.pax} peserta, termasuk fee pengelolaan {plan.feePercent}%. Harga final menunggu konfirmasi vendor dan lingkup acara.</p>
     </div>
@@ -236,18 +256,16 @@ function PaymentSection({ plan }: { plan: TravelPlan }) {
   const terms = plan.payment;
   if (!terms) return null;
   const rows = plan.packages.map(pkg => ({ pkg, pay: packagePayment(plan, pkg) }));
-  return <section className="mt-10" aria-labelledby="travel-payment" data-no-deer>
-    <p className="text-xs font-bold tracking-wide text-primary">KETENTUAN PEMBAYARAN</p>
-    <h3 id="travel-payment" className="mt-2 max-w-2xl text-2xl font-black leading-tight">Rundown resmi turun setelah DP diterima</h3>
-    <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">{terms.rundownNote}</p>
-    <div className="travel-bonus-panel mt-5 grid gap-5 rounded-2xl p-5 sm:p-7 sm:grid-cols-3" data-no-deer>
+  return <section className="tp-section" aria-labelledby="travel-payment" data-no-deer>
+    <SectionHead no="04" id="travel-payment" eyebrow="Pembayaran" title="Rundown resmi turun setelah DP diterima" desc={terms.rundownNote} />
+    <div className="tp-grid mt-8 sm:grid-cols-3" data-no-deer>
       <PayCard icon={Wallet} title={`DP ${terms.dpPercent}%`} text="Dibayar satu kali setelah salah satu paket di atas disetujui. Besarannya mengikuti total paket yang dipilih." />
       <PayCard icon={CalendarClock} title={`Pelunasan ${terms.balanceDue}`} text="Sisa pembayaran dibayar sekali, sebelum rombongan berangkat." />
       <PayCard icon={ScrollText} title="Rundown acara" text="Jam kegiatan, susunan acara, nama vendor, dan kontak lapangan menyusul begitu DP masuk." />
     </div>
-    <div className="mt-5 hidden overflow-x-auto rounded-lg border border-border sm:block">
-      <table className="w-full min-w-[560px] text-sm">
-        <thead className="bg-secondary text-left"><tr><th className="p-3">Paket</th><th className="p-3 text-right">Total {plan.pax} pax</th><th className="p-3 text-right">DP {terms.dpPercent}%</th><th className="p-3 text-right">Pelunasan ({terms.balanceDue})</th></tr></thead>
+    <div className="mt-6 hidden overflow-x-auto rounded-xl border border-border sm:block">
+      <table className="tp-table w-full min-w-[560px] text-sm">
+        <thead><tr><th className="p-3">Paket</th><th className="p-3 text-right">Total {plan.pax} pax</th><th className="p-3 text-right">DP {terms.dpPercent}%</th><th className="p-3 text-right">Pelunasan ({terms.balanceDue})</th></tr></thead>
         <tbody>{rows.map(({ pkg, pay }) => <tr key={pkg.id} className="border-t border-border">
           <td className="p-3"><p className="font-medium">{pkg.name}</p><p className="text-xs text-muted-foreground">≈ {rp(pay.dpPerPax)} DP per peserta</p></td>
           <td className="p-3 text-right">{rp(pay.total)}</td>
@@ -260,7 +278,7 @@ function PaymentSection({ plan }: { plan: TravelPlan }) {
       <p className="font-bold">{pkg.name}</p>
       <p className="mt-1 text-xs leading-5 text-muted-foreground">Total {plan.pax} pax: {rp(pay.total)}</p>
       <div className="mt-3 flex items-end justify-between gap-3">
-        <div><p className="text-xs font-semibold uppercase tracking-wide text-primary">DP {terms.dpPercent}%</p><p className="text-lg font-black leading-tight">{rp(pay.dp)}</p></div>
+        <div><p className="text-xs font-semibold uppercase tracking-wide text-primary">DP {terms.dpPercent}%</p><p className="text-lg font-semibold leading-tight">{rp(pay.dp)}</p></div>
         <div className="text-right"><p className="text-xs leading-5 text-muted-foreground">Pelunasan<br />{terms.balanceDue}</p><p className="mt-0.5 font-semibold">{rp(pay.balance)}</p></div>
       </div>
       <p className="mt-2 text-xs leading-5 text-muted-foreground">≈ {rp(pay.dpPerPax)} DP per peserta</p>
@@ -270,9 +288,9 @@ function PaymentSection({ plan }: { plan: TravelPlan }) {
 }
 
 function PayCard({ icon: Icon, title, text }: { icon: typeof Bus; title: string; text: string }) {
-  return <article className="flex gap-3">
-    <span className="travel-bonus-icon grid size-10 shrink-0 place-items-center rounded-lg"><Icon className="size-5" strokeWidth={1.75} /></span>
-    <div><p className="font-bold">{title}</p><p className="mt-1.5 text-sm leading-6 text-muted-foreground">{text}</p></div>
+  return <article className="tp-cell">
+    <span className="tp-icon grid size-10 place-items-center rounded-full"><Icon className="size-[18px]" strokeWidth={1.5} /></span>
+    <div className="mt-5"><p className="font-semibold tracking-tight">{title}</p><p className="mt-1.5 text-sm leading-6 text-muted-foreground">{text}</p></div>
   </article>;
 }
 
@@ -280,5 +298,5 @@ const BONUS_ICONS: Record<string, typeof Bus> = { "dokumentasi-digital": Link2, 
 const ENTERTAINMENT_ICONS: Record<string, typeof Bus> = { "bajidoran": Drum, "akustik": Guitar, "full-band": Music2, "dangdut": MicVocal };
 
 function Info({ icon: Icon, title, text }: { icon: typeof Bus; title: string; text: string }) {
-  return <article className="rounded-lg border border-border bg-card p-5"><h3 className="flex items-center gap-2 font-bold"><Icon className="size-4 text-primary" />{title}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{text}</p></article>;
+  return <article className="tp-cell"><h4 className="tp-meta flex items-center gap-2"><Icon className="size-3.5" />{title}</h4><p className="mt-3 text-sm leading-6">{text}</p></article>;
 }
