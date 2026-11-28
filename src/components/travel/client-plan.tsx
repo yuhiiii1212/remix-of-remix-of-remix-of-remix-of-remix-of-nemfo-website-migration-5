@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Lock, LockOpen, MapPinned, BedDouble, Bus, Sparkles, ShoppingBag, Check, Award, X } from "lucide-react";
+import { Lock, LockOpen, MapPinned, BedDouble, Bus, Compass, CircleCheck, ShoppingBag, Check, Award, X } from "lucide-react";
 import landscapeUrl from "@/assets/tour-travel-landscape.webp";
 import { Button } from "@/components/ui/button";
 import { openTravelPlan } from "@/lib/travel-plan.functions";
@@ -52,7 +52,7 @@ function PlanView({ plan }: { plan: TravelPlan }) {
       <span className={`w-fit rounded-sm px-2 py-1 text-xs font-medium ${i % 2 === 0 ? "travel-label-warm" : "travel-label-sky"}`}>{c.mood}</span>
       <p className="mt-3 text-lg font-bold">{c.name}</p>
       <p className="mt-2 text-sm leading-6 text-muted-foreground">{c.description}</p>
-      <ul className="mt-4 space-y-1.5 text-sm">{c.highlights.map(h => <li key={h} className="flex gap-2"><Sparkles className="mt-0.5 size-4 shrink-0 text-primary" />{h}</li>)}</ul>
+      <ul className="mt-4 space-y-1.5 text-sm">{c.highlights.map(h => <li key={h} className="flex gap-2"><CircleCheck className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={1.75} />{h}</li>)}</ul>
     </article>)}</div>
 
     <div className="mt-6 grid gap-4 md:grid-cols-3">{plan.itinerary.map(d => <article key={d.day} className="rounded-lg border border-border bg-card p-5">
@@ -62,7 +62,7 @@ function PlanView({ plan }: { plan: TravelPlan }) {
 
     <div className="mt-6 grid gap-4 md:grid-cols-3">
       <Info icon={BedDouble} title="Penginapan" text={plan.rooms} />
-      <Info icon={Sparkles} title="Rekomendasi aktivitas tambahan" text={plan.extraActivities.join(" · ")} />
+      <Info icon={Compass} title="Rekomendasi aktivitas tambahan" text={plan.extraActivities.join(" · ")} />
       <Info icon={ShoppingBag} title="Tempat oleh-oleh" text={plan.souvenir} />
     </div>
 
@@ -124,7 +124,7 @@ function PackageCard({ plan, pkg }: { plan: TravelPlan; pkg: TravelPlan["package
       </li>)}</ul>
       <div className="mt-2 flex justify-between border-t-2 border-foreground pt-3 font-black"><span>Total</span><span>{rp(t.total)}</span></div>
       <p className="mt-5 text-xs font-bold uppercase tracking-wide text-muted-foreground">Kelebihan paket</p>
-      <ul className="mt-3 space-y-2 text-sm">{pkg.perks.map(k => <li key={k} className="flex gap-2"><Sparkles className="mt-0.5 size-4 shrink-0 text-primary" />{k}</li>)}</ul>
+      <ul className="mt-3 space-y-2 text-sm">{pkg.perks.map(k => <li key={k} className="flex gap-2"><CircleCheck className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={1.75} />{k}</li>)}</ul>
     </div>
   </article>;
 }
