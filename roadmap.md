@@ -269,3 +269,6 @@
 - [x] Kalkulator Tour and Travel tersedia di ruang kerja team (modal vendor, harga jual, margin); frontend hanya menampilkan harga rute dan total, tanpa rincian harga tambahan
 - [ ] Akun login dan file fisik foto/musik/dokumen tetap perlu dibuat atau dipindahkan terpisah setelah remix karena backend baru tidak membawa identitas auth maupun berkas storage
 - [x] Remix 28 November 2026: basis data kosong dipulihkan; aturan admin otomatis aktif, 11 banner, 7 mitra, 12 portofolio, 1 event, 1 isi halaman, 1 allowlist, dan 1 arsip media
+
+- [x] Akun tim `nempoteam` dibuat ulang setelah remix dan sudah bisa masuk ruang kerja /team
+- [ ] Akun admin `nempoadmin` (email nempogarut+admin@gmail.com) masih perlu dibuat — butuh kata sandi baru dari pemilik

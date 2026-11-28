@@ -56,7 +56,7 @@ const elnusa: TravelPlan = {
     "Tim lokal Garut: paham rute, vendor, dan waktu tempuh terbaik",
     "Satu kontak untuk semua: hotel, transport, aktivitas, dan gala dinner",
     "Berpengalaman sebagai event organizer: MC, hiburan, backdrop, photobooth dari tim sendiri",
-    "Rincian biaya terbuka, bisa disesuaikan dengan anggaran",
+    "Estimasi harga jelas sejak awal, bisa disesuaikan dengan anggaran",
     "Tour leader mendampingi rombongan dari berangkat sampai pulang",
   ],
   bonus: [
