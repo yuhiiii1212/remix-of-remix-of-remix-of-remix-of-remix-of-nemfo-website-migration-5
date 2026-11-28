@@ -8,6 +8,7 @@ import { Lock } from "lucide-react";
 import { Layout } from "@/components/layout";
 import { Button } from "@/components/ui/button";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@/components/ui/accordion";
+import { jeepGarut, jeepSellPrice, formatRupiah } from "@/data/jeep-garut";
 import { tourTravel, travelEditorial as content, tourTravelConsultUrl } from "@/data/tour-travel";
 
 const icons = [Compass, Users, MapPinned, Route];
@@ -97,6 +98,32 @@ export default function TourTravelPage() {
         <div className="grid gap-8 md:grid-cols-[1fr_1.3fr]">
           <div><p className="travel-section-label text-xs font-semibold text-primary">DARI IDE JADI PERJALANAN</p><h2 className="mt-4 text-3xl font-semibold leading-tight">{content.planningTitle}</h2><p className="mt-4 text-sm leading-7 text-muted-foreground">{content.planningDescription}</p></div>
           <ol className="travel-planning space-y-6">{content.steps.map((step, index) => <li key={index} className="relative flex gap-4"><span className="travel-step-number flex size-10 shrink-0 items-center justify-center rounded-full text-sm font-semibold">0{index + 1}</span><div className="flex-1 border-b border-border pb-5"><h3 className="text-lg font-semibold">{step.title}</h3><p className="mt-2 text-sm leading-6 text-muted-foreground">{step.description}</p></div></li>)}</ol>
+        </div>
+      </section>
+
+      <section id="travel-jeep" className="travel-public-section mx-auto max-w-6xl scroll-mt-24 px-5 sm:px-8" data-no-deer>
+        <p className="travel-section-label text-xs font-semibold text-primary">{jeepGarut.label}</p>
+        <h2 className="mt-3 max-w-2xl text-3xl font-semibold leading-tight sm:text-4xl">{jeepGarut.title}</h2>
+        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">{jeepGarut.description}</p>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {jeepGarut.trips.map((trip, i) => <article key={trip.name} className="relative flex flex-col rounded-2xl border border-border bg-card p-5 shadow-sm">
+            {trip.recommended && <span className="absolute right-4 top-4 rounded-full bg-primary px-2.5 py-1 text-[11px] font-semibold text-primary-foreground">Rekomendasi</span>}
+            <span className="text-xs font-semibold text-muted-foreground">0{i + 1} · {trip.hours} jam</span>
+            <h3 className="mt-2 pr-24 text-lg font-semibold">{trip.name}</h3>
+            <p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">{trip.description}</p>
+            <p className="mt-4 text-xl font-bold text-primary">{formatRupiah(jeepSellPrice(trip.vendor))}<span className="text-sm font-medium text-muted-foreground">/orang</span></p>
+          </article>)}
+        </div>
+        <div className="mt-6 grid gap-6 rounded-2xl border border-border bg-card p-5 md:grid-cols-[1fr_1.4fr]">
+          <div>
+            <h3 className="font-semibold">Sudah termasuk</h3>
+            <ul className="mt-3 space-y-2 text-sm">{jeepGarut.facilities.map(f => <li key={f} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{f}</li>)}</ul>
+            <p className="mt-4 text-xs font-semibold text-primary">{jeepGarut.minimum}</p>
+          </div>
+          <div>
+            <h3 className="font-semibold">{jeepGarut.addonsTitle}</h3>
+            <ul className="mt-3 divide-y divide-border text-sm">{jeepGarut.addons.map(a => <li key={a.name} className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 py-2"><span className="min-w-0">{a.name} <span className="text-xs text-muted-foreground">· {a.note}</span></span><span className="font-semibold">{formatRupiah(jeepSellPrice(a.vendor))}{a.perPerson ? "/orang" : ""}</span></li>)}</ul>
+          </div>
         </div>
       </section>
 

@@ -11,7 +11,7 @@ export const tourTravel = {
     { title: "Gathering & Outbound", description: "Diskusikan perjalanan tim, kebersamaan perusahaan, dan pilihan kegiatan di luar ruang." },
     { title: "Custom Trip", description: "Punya tujuan sendiri? Ceritakan ide perjalananmu dan konsultasikan rutenya bersama tim Nempo." },
   ],
-  note: "Tujuan, jadwal, fasilitas, ketersediaan, dan biaya dikonfirmasi bersama tim Nempo sebelum pemesanan. Belum ada jadwal keberangkatan atau harga paket tetap.",
+  note: "Tujuan, jadwal, fasilitas, ketersediaan, dan biaya dikonfirmasi bersama tim Nempo sebelum pemesanan. Harga Wisata Jeep Garut tercantum per orang; trip lain belum punya harga paket tetap.",
   consultationTitle: "Mau pergi ke mana?",
   consultationDescription: "Ceritakan tujuan, jumlah peserta, dan rencana waktumu.",
   button: "Konsultasi via WhatsApp",
@@ -42,7 +42,7 @@ export const travelEditorial = {
   faqTitle: "Sebelum mulai perjalanan",
   faqs: [
     { question: "Belum tahu tujuan, bisa konsultasi?", answer: "Bisa. Ceritakan suasana yang kamu cari, dari alam yang tenang sampai kegiatan bersama tim. Tujuan dan rutenya bisa dibicarakan." },
-    { question: "Apakah sudah ada harga paket?", answer: "Belum ada harga paket tetap. Perkiraan biaya mengikuti tujuan, jumlah peserta, jadwal, fasilitas, dan ketersediaan yang dikonfirmasi bersama tim Nempo." },
+    { question: "Apakah sudah ada harga paket?", answer: "Untuk Wisata Jeep Garut sudah ada harga per orang di atas. Trip lainnya belum punya harga paket tetap; perkiraan biaya mengikuti tujuan, jumlah peserta, jadwal, fasilitas, dan ketersediaan yang dikonfirmasi bersama tim Nempo." },
     { question: "Bisa mengajukan agenda sendiri?", answer: "Bisa. Sampaikan tempat yang ingin dikunjungi, titik keberangkatan, dan aktivitas yang kamu harapkan melalui pilihan Custom Trip." },
     { question: "Mengisi formulir berarti sudah booking?", answer: "Belum. Formulir ini menyiapkan pesan konsultasi WhatsApp. Pemesanan baru dilanjutkan setelah detail perjalanan dan biaya dikonfirmasi bersama." },
   ],
