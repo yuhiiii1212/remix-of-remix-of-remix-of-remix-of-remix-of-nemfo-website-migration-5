@@ -20,4 +20,7 @@ describe("jeepBookingEstimate", () => {
   it("0 saat peserta kosong", () => {
     expect(jeepBookingEstimate({ trip: "Gunung Guntur", people: 0, addons: [] })).toBe(0);
   });
+  it("Curug Cihanyawar 3 orang + snack + fotografer = Rp 1.470.000", () => {
+    expect(jeepBookingEstimate({ trip: "Curug Cihanyawar", people: 3, addons: ["Snack", "Fotografer"] })).toBe(1470000);
+  });
 });

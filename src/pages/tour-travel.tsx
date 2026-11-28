@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, Clapperboard, Compass, Link2, MapPinned, MessageCircle, Route, Users } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, Clapperboard, Compass, Link2, MapPinned, MessageCircle, Plus, Route, Users } from "lucide-react";
 import landscapeUrl from "@/assets/tour-travel-landscape.webp";
 import friendsUrl from "@/assets/tour-friends.webp";
 import coastUrl from "@/assets/tour-coast.webp";
@@ -45,6 +45,8 @@ export default function TourTravelPage() {
   const bTotal = jeepBookingEstimate({ trip: bTrip, people: Number(bPeople), addons: bAddons });
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   const consult = (title: string) => { setService(title); scrollTo("travel-konsultasi"); };
+  const toggleAddon = (name: string) => setBAddons(prev => prev.includes(name) ? prev.filter(x => x !== name) : [...prev, name]);
+  const bookTrip = (name: string) => { setBTrip(name); scrollTo("booking-jeep"); window.setTimeout(() => document.getElementById("jeep-name")?.focus({ preventScroll: true }), 500); };
 
   return <Layout>
     <main className="travel-page travel-public bg-background text-foreground">
@@ -110,6 +112,7 @@ export default function TourTravelPage() {
               <h3 className="text-lg font-semibold">{trip.name}</h3>
               <p className="mt-2 flex-1 text-sm leading-6 text-muted-foreground">{trip.description}</p>
               <p className="mt-4 text-xl font-bold text-primary">{formatRupiah(jeepSellPrice(trip.vendor))}<span className="text-sm font-medium text-muted-foreground">/orang</span></p>
+              <Button className="mt-4 w-full rounded-full" onClick={() => bookTrip(trip.name)}><MessageCircle />Booking rute ini<ArrowRight /></Button>
             </div>
           </article></Reveal>)}
         </div>
@@ -123,6 +126,7 @@ export default function TourTravelPage() {
           <div>
             <h3 className="font-semibold">{jeepGarut.addonsTitle}</h3>
             <ul className="mt-3 divide-y divide-border text-sm">{jeepGarut.addons.map(a => <li key={a.name} className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 py-2"><span className="min-w-0">{a.name} <span className="text-xs text-muted-foreground">· {a.note}</span></span><span className="font-semibold">{formatRupiah(jeepSellPrice(a.vendor))}{a.perPerson ? "/orang" : ""}</span></li>)}</ul>
+            <p className="mt-3 text-xs leading-5 text-muted-foreground">Pilih tambahannya di formulir booking di bawah — totalnya ikut berubah.</p>
           </div>
         </div>
         <form id="booking-jeep" aria-label="Booking Wisata Jeep" className="mt-6 scroll-mt-24 rounded-3xl border-2 border-dashed border-primary/40 bg-card p-5 sm:p-6" data-no-deer onSubmit={event => { event.preventDefault(); window.open(jeepBookingWaUrl({ name: bName, trip: bTrip, date: bDate, people: Number(bPeople), addons: bAddons, notes: bNotes }, NEMPO_CONSULT_URL), "_blank", "noopener,noreferrer"); }}>
@@ -134,8 +138,10 @@ export default function TourTravelPage() {
             <div className="min-w-0"><label htmlFor="jeep-date" className="mb-2 block text-sm font-semibold">Tanggal</label><input id="jeep-date" type="date" required className={inputClass} value={bDate} onChange={e => setBDate(e.target.value)} /></div>
             <div className="min-w-0"><label htmlFor="jeep-people" className="mb-2 block text-sm font-semibold">Jumlah peserta</label><input id="jeep-people" type="number" min={3} max={500} required className={inputClass} value={bPeople} onChange={e => setBPeople(e.target.value)} /></div>
           </div>
-          <fieldset className="mt-4"><legend className="mb-2 text-sm font-semibold">Tambahan (opsional)</legend>
-            <div className="grid gap-2 sm:grid-cols-2">{jeepGarut.addons.map(a => <label key={a.name} className="flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm"><input type="checkbox" className="size-4 shrink-0 accent-primary" checked={bAddons.includes(a.name)} onChange={e => setBAddons(prev => e.target.checked ? [...prev, a.name] : prev.filter(x => x !== a.name))} /><span className="min-w-0 flex-1">{a.name}</span><span className="shrink-0 text-xs font-semibold">{formatRupiah(jeepSellPrice(a.vendor))}{a.perPerson ? "/org" : ""}</span></label>)}</div>
+          <fieldset className="mt-4"><legend className="mb-1 text-sm font-semibold">Tambahan (opsional)</legend>
+            <p className="mb-2 text-xs leading-5 text-muted-foreground">Ketuk untuk memilih — boleh lebih dari satu, boleh tidak sama sekali.</p>
+            <div className="grid gap-2 sm:grid-cols-2">{jeepGarut.addons.map(a => { const on = bAddons.includes(a.name); return <button type="button" key={a.name} aria-pressed={on} onClick={() => toggleAddon(a.name)} className={`flex items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left text-sm transition ${on ? "border-primary bg-primary/10" : "border-border bg-background hover:border-brand/40"}`}><span className={`grid size-5 shrink-0 place-items-center rounded-full border ${on ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground"}`}>{on ? <Check className="size-3" strokeWidth={3} /> : <Plus className="size-3" strokeWidth={2.5} />}</span><span className="min-w-0 flex-1"><span className="block font-semibold">{a.name}</span><span className="block text-[11px] leading-4 text-muted-foreground">{a.note}</span></span><span className="shrink-0 text-xs font-bold">{formatRupiah(jeepSellPrice(a.vendor))}{a.perPerson ? "/org" : ""}</span></button>; })}</div>
+            <p className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted-foreground"><span>{bAddons.length ? `${bAddons.length} tambahan dipilih` : "Belum ada tambahan dipilih"}</span>{bAddons.length > 0 && <button type="button" className="font-semibold text-primary underline-offset-2 hover:underline" onClick={() => setBAddons([])}>Hapus semua</button>}</p>
           </fieldset>
           <div className="mt-4"><label htmlFor="jeep-notes" className="mb-2 block text-sm font-semibold">Catatan (opsional)</label><textarea id="jeep-notes" rows={2} maxLength={1000} className="w-full rounded-md border border-input bg-background p-3 text-base text-foreground" placeholder="Titik jemput, jam, kebutuhan khusus…" value={bNotes} onChange={e => setBNotes(e.target.value)} /></div>
           <div className="mt-5 grid gap-3 sm:flex sm:items-center sm:justify-between">
