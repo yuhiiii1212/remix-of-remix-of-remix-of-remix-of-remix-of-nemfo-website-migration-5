@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Pricelist klien Tour and Travel: rincian fasilitas per tingkatan, yang belum termasuk, bonus, dan kebutuhan acara yang perlu dikonfirmasi; harga tetap, 11 tes lulus dan penawaran dibuka di HP/komputer.
+- [ ] Pricelist klien: pembagian fasilitas dan harga baru untuk tiap tingkatan — menunggu rincian dari pemilik; sementara memakai perkiraan yang sudah ada.
+
 - [x] Tour and Travel: tampilkan bonus dokumentasi juga di halaman publik; diperiksa di HP 390px dan komputer 1280px, 4 tes lulus
 - [x] Proposal klien Tour and Travel: tambahkan pilihan hiburan (bajidoran + penari, akustik, full band, dangdut) dan lima formasi MC dengan istilah pria/wanita; dibuka dengan kode akses di komputer, 4 tes lulus
 - [x] Tour and Travel: rusa hias tidak lagi menutupi tulisan langkah perencanaan di HP (bagian itu diberi pengecualian yang sama seperti halaman lain)

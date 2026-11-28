@@ -3,7 +3,7 @@ import { Lock, LockOpen, MapPinned, BedDouble, Bus, Compass, CircleCheck, Shoppi
 import landscapeUrl from "@/assets/tour-travel-landscape.webp";
 import { Button } from "@/components/ui/button";
 import { openTravelPlan } from "@/lib/travel-plan.functions";
-import { packageTotal, busTotal, lineTotal, planTotals, type TravelPlan } from "@/lib/travel-plan-cost";
+import { packageContents, packageTotal, busTotal, lineTotal, planTotals, type TravelPlan } from "@/lib/travel-plan-cost";
 
 const rp = (n: number) => "Rp " + n.toLocaleString("id-ID");
 
@@ -66,9 +66,29 @@ function PlanView({ plan }: { plan: TravelPlan }) {
       <Info icon={ShoppingBag} title="Tempat oleh-oleh" text={plan.souvenir} />
     </div>
 
-    <h3 className="mt-8 text-xl font-bold">Pilihan paket</h3>
-    <p className="mt-1 text-sm text-muted-foreground">Semua paket sudah termasuk penginapan, rafting, offroad, makan, gala dinner, dan tour leader. Bedanya di transport dan tambahan.</p>
-    <div className="mt-6 grid gap-6 md:grid-cols-3 md:items-start">{plan.packages.map(p => <PackageCard key={p.id} plan={plan} pkg={p} />)}</div>
+    <section className="mt-8" aria-labelledby="travel-pricelist" data-no-deer>
+      <p className="text-xs font-bold tracking-wide text-primary">PRICELIST & KELENGKAPAN ACARA</p>
+      <h3 id="travel-pricelist" className="mt-2 text-2xl font-bold">Beda paket, beda yang didapat</h3>
+      <p className="mt-2 max-w-3xl text-sm leading-6 text-muted-foreground">Hemat berisi kebutuhan inti tanpa bus. Nyaman menambah bus pariwisata dan fotografer. Premium menggunakan bus legrest, dokumentasi foto + video, merchandise, serta team building. Rincian berikut mengikuti perkiraan biaya saat ini.</p>
+      <div className="mt-6 grid gap-6 lg:grid-cols-3 lg:items-start">{plan.packages.map(p => <PackageCard key={p.id} plan={plan} pkg={p} />)}</div>
+      <div className="mt-6 border-y border-border py-6">
+        <h4 className="flex items-center gap-2 font-bold"><CircleCheck className="size-5 text-primary" />Kebutuhan acara yang masih perlu dikonfirmasi</h4>
+        <p className="mt-2 text-sm leading-6 text-muted-foreground">Belum tercantum sebagai biaya tersendiri atau spesifikasinya belum ditetapkan. Tidak otomatis termasuk dalam harga paket.</p>
+        <ul className="mt-4 grid gap-x-8 gap-y-3 text-sm leading-6 sm:grid-cols-2">
+          {[
+            "Ruang rapat, kapasitas, susunan kursi, dan durasi pemakaian.",
+            "Proyektor / LED, layar, mikrofon rapat, dan operator teknis.",
+            "Panggung, lighting, dekorasi tambahan, serta kebutuhan listrik.",
+            "Coffee break, snack, air mineral, dan kebutuhan menu khusus.",
+            "Formasi pria / wanita untuk MC; penambahan MC di luar 1 orang dihitung terpisah.",
+            "Pilihan hiburan pengganti, jumlah pemain, durasi, dan kebutuhan sound system.",
+            "Tim medis / P3K, cakupan asuransi selain rafting, dan rencana cuaca buruk.",
+            "Jumlah hasil dokumentasi, jadwal live report, serta masa akses website bonus.",
+          ].map(item => <li key={item} className="flex gap-2"><Compass className="mt-1 size-4 shrink-0 text-muted-foreground" /><span>{item}</span></li>)}
+        </ul>
+        <p className="mt-4 text-xs leading-5 text-muted-foreground">Belanja oleh-oleh pribadi dan tiket aktivitas tambahan di luar rincian paket belum termasuk. Konsep dekorasi, pilihan aktivitas, hiburan, dan MC di halaman ini adalah opsi penyesuaian, bukan seluruhnya fasilitas bawaan.</p>
+      </div>
+    </section>
 
     <h3 className="mt-8 flex items-center gap-2 text-xl font-bold"><Award className="size-5 text-primary" />Kenapa bersama Nempo</h3>
     <ul className="mt-3 grid gap-3 sm:grid-cols-2">{plan.advantages.map(a => <li key={a} className="flex gap-2 rounded-lg border border-border bg-card p-4 text-sm"><Check className="mt-0.5 size-4 shrink-0 text-primary" />{a}</li>)}</ul>
@@ -132,6 +152,7 @@ function PlanView({ plan }: { plan: TravelPlan }) {
 
 function PackageCard({ plan, pkg }: { plan: TravelPlan; pkg: TravelPlan["packages"][number] }) {
   const t = packageTotal(plan, pkg);
+  const contents = packageContents(plan, pkg);
   const allExtras = Array.from(new Set(plan.packages.flatMap(p => p.extras.map(e => e.item))));
   const rows: [string, number | null][] = [
     ["Akomodasi, kegiatan & gala dinner", t.base],
@@ -139,9 +160,9 @@ function PackageCard({ plan, pkg }: { plan: TravelPlan; pkg: TravelPlan["package
     ...allExtras.map(name => { const e = pkg.extras.find(x => x.item === name); return [name, e ? lineTotal(e) : null] as [string, number | null]; }),
     [`Fee pengelolaan ${plan.feePercent}%`, t.fee],
   ];
-  return <article className={`relative flex flex-col overflow-hidden rounded-2xl border bg-card ${pkg.recommended ? "border-primary shadow-xl ring-2 ring-primary md:-mt-3" : "border-border shadow-sm"}`}>
+  return <article aria-label={pkg.name} className={`relative min-w-0 flex flex-col overflow-hidden rounded-lg border bg-card ${pkg.recommended ? "border-primary ring-2 ring-primary" : "border-border"}`}>
     <div className={`p-6 ${pkg.recommended ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground"}`}>
-      {pkg.recommended && <span className="mb-3 inline-block rounded-full bg-background px-3 py-1 text-xs font-bold text-primary">★ Paling direkomendasikan</span>}
+      {pkg.recommended && <span className="mb-3 inline-flex items-center gap-1.5 rounded-sm bg-background px-3 py-1 text-xs font-bold text-primary"><Award className="size-3.5" />Direkomendasikan</span>}
       <p className="text-xl font-black">{pkg.name}</p>
       <p className="mt-1 text-sm opacity-80">{pkg.tagline}</p>
       <p className="mt-5 text-xs font-semibold uppercase tracking-wide opacity-80">Per orang</p>
@@ -149,14 +170,22 @@ function PackageCard({ plan, pkg }: { plan: TravelPlan; pkg: TravelPlan["package
       <p className="mt-1 text-sm opacity-80">Total {plan.pax} pax: <b>{rp(t.total)}</b></p>
     </div>
     <div className="flex-1 p-6">
-      <p className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Rincian harga</p>
+      <h4 className="text-xs font-bold uppercase tracking-wide text-primary">Sudah termasuk</h4>
+      <ul className="mt-4 space-y-4 text-sm">
+        <li className="flex gap-2"><Bus className="mt-0.5 size-4 shrink-0 text-primary" /><div><p className="font-semibold">{contents.bus ? contents.bus.name : "Transport diatur klien"}</p><p className="mt-1 text-xs leading-5 text-muted-foreground">{contents.bus ? `${contents.bus.buses} bus × ${contents.bus.capacity} kursi · ${contents.bus.days} hari. Termasuk BBM, tol, parkir, dan driver.` : "Bus tidak termasuk harga Paket Hemat."}</p></div></li>
+        {contents.included.map(line => <li key={line.item} className="flex gap-2"><CircleCheck className="mt-0.5 size-4 shrink-0 text-primary" /><div><p className="font-semibold">{line.item}</p><p className="mt-1 text-xs leading-5 text-muted-foreground">{line.qty} {line.unit} · {line.detail}</p></div></li>)}
+      </ul>
+      {plan.bonus?.length ? <div className="mt-5 border-t border-border pt-4"><h4 className="text-xs font-bold uppercase tracking-wide text-primary">Bonus Nempo</h4><ul className="mt-3 space-y-2 text-sm">{plan.bonus.map(b => <li key={b.id} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-primary" /><span>{b.title}</span></li>)}</ul><p className="mt-2 text-xs leading-5 text-muted-foreground">Lingkup hasil dan jadwal terbit dikonfirmasi sebelum hari-H; bonus tidak menggantikan layanan foto / video yang tercantum dalam paket.</p></div> : null}
+      {contents.excluded.length ? <div className="mt-5 border-t border-border pt-4"><h4 className="text-xs font-bold uppercase tracking-wide text-muted-foreground">Belum termasuk</h4><ul className="mt-3 space-y-2 text-sm text-muted-foreground">{contents.excluded.map(line => <li key={line.item} className="flex gap-2"><X className="mt-0.5 size-4 shrink-0" /><span>{line.item}</span></li>)}</ul></div> : null}
+      <details className="mt-5 border-t border-border pt-4">
+      <summary className="cursor-pointer text-sm font-bold text-foreground">Rincian perhitungan harga</summary>
       <ul className="mt-3 divide-y divide-border text-sm">{rows.map(([label, v]) => <li key={label} className={`flex items-start justify-between gap-3 py-2.5 ${v === null ? "text-muted-foreground" : ""}`}>
-        <span className="flex gap-2">{v === null ? <X className="mt-0.5 size-4 shrink-0" /> : <Check className="mt-0.5 size-4 shrink-0 text-primary" />}<span className={v === null ? "line-through" : ""}>{label}</span></span>
+        <span className="flex min-w-0 gap-2">{v === null ? <X className="mt-0.5 size-4 shrink-0" /> : <Check className="mt-0.5 size-4 shrink-0 text-primary" />}<span className={`break-words ${v === null ? "line-through" : ""}`}>{label}</span></span>
         <span className="shrink-0 font-semibold">{v === null ? "—" : rp(v)}</span>
       </li>)}</ul>
       <div className="mt-2 flex justify-between border-t-2 border-foreground pt-3 font-black"><span>Total</span><span>{rp(t.total)}</span></div>
-      <p className="mt-5 text-xs font-bold uppercase tracking-wide text-muted-foreground">Kelebihan paket</p>
-      <ul className="mt-3 space-y-2 text-sm">{pkg.perks.map(k => <li key={k} className="flex gap-2"><CircleCheck className="mt-0.5 size-4 shrink-0 text-primary" strokeWidth={1.75} />{k}</li>)}</ul>
+      </details>
+      <p className="mt-4 text-xs leading-5 text-muted-foreground">Perkiraan untuk {plan.pax} peserta, termasuk fee pengelolaan {plan.feePercent}%. Harga final menunggu konfirmasi vendor dan lingkup acara.</p>
     </div>
   </article>;
 }

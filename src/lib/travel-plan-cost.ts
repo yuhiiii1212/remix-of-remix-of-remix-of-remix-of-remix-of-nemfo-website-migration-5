@@ -19,6 +19,17 @@ export const lineTotal = (l: CostLine) => l.qty * l.price;
 export const busesNeeded = (pax: number, capacity: number) => Math.ceil(pax / capacity);
 export const busTotal = (b: BusOption) => b.buses * b.pricePerBusPerDay * b.days;
 
+/** Read inclusion details from the same priced lines used by packageTotal. */
+export function packageContents(plan: TravelPlan, pkg: TravelPackage) {
+  const bus = plan.buses.find(b => b.id === pkg.busId);
+  const included = [...plan.costs, ...pkg.extras];
+  const hasDocumentation = pkg.extras.some(line => line.item.startsWith("Dokumentasi"));
+  const otherExtras = Array.from(new Map(plan.packages.flatMap(p => p.extras).map(line => [line.item, line])).values());
+  const excluded = otherExtras.filter(line => !pkg.extras.some(extra => extra.item === line.item)
+    && !(hasDocumentation && line.item.startsWith("Dokumentasi")));
+  return { included, excluded, bus: bus ?? null };
+}
+
 /** Total without bus, and with each bus option; EO fee applies to every subtotal. */
 export function planTotals(plan: TravelPlan) {
   const withFee = (n: number) => Math.round(n * (1 + plan.feePercent / 100));
